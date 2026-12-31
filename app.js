@@ -14,6 +14,11 @@ const S = { fields: null, soils: null, kc: null, textures: [], meta: {}, byId: n
 
 // ---------- small helpers ----------
 const $ = (id) => document.getElementById(id);
+// Video mode (#video, or #video&field=ID): for screen recordings. Hides the Field ID box and field numbers and keeps
+// the field number out of the address. With a field given, the map opens on the whole GSA; press F to zoom slowly to
+// the field, then click it.
+const VIDEO = /(^|[#&])video(&|$)/.test(location.hash);
+const VIDEO_FIELD = VIDEO ? (location.hash.match(/field=([^&]+)/) || [])[1] : null;
 const fmt = (x, d = 2) => (x == null || isNaN(x) ? "–" : Number(x).toFixed(d));
 const inch = (x, d = 2) => (x == null || isNaN(x) ? "–" : Number(x).toFixed(d) + " in");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -214,7 +219,7 @@ function initMap() {
       map.on("mouseleave", l, () => (map.getCanvas().style.cursor = ""));
     }
     const hash = location.hash.match(/field=([^&]+)/);
-    if (hash) select(decodeURIComponent(hash[1]), true);
+    if (hash && !VIDEO) select(decodeURIComponent(hash[1]), true);
   };
   map.once("style.load", onReady);
   map.once("load", onReady);
@@ -242,7 +247,7 @@ function select(fid, fly) {
   if (S.sel) map.setFeatureState({ source: "fields", id: S.sel }, { sel: false });
   S.sel = fid;
   map.setFeatureState({ source: "fields", id: fid }, { sel: true });
-  history.replaceState(null, "", "#field=" + encodeURIComponent(fid));
+  history.replaceState(null, "", VIDEO ? "#video" : "#field=" + encodeURIComponent(fid));
   if (fly) { const b = bbox(f.geometry); map.fitBounds(b, { padding: 120, maxZoom: 16 }); }
   render();
 }
@@ -338,7 +343,7 @@ function render() {
   $("panelEmpty").hidden = true;
   const body = $("panelBody"); body.hidden = false;
   body.innerHTML = `
-    <div class="ph"><h2>Field ${esc(p.fid)}</h2><button class="ghost close" id="closeBtn" aria-label="Close">×</button></div>
+    <div class="ph"><h2>${VIDEO ? "Field" : "Field " + esc(p.fid)}</h2><button class="ghost close" id="closeBtn" aria-label="Close">×</button></div>
     <p class="crop">${esc(p.crop || "Unknown crop")}<span class="muted"> · ${fmt(p.acres, 1)} acres</span></p>
     <p class="muted small">DWR/Land IQ ${esc(S.meta.crop_year || "")} crop map${p.multi && p.multi !== "S" ? ` · ${esc(p.multi_text || "multiple crops")}` : ""}${p.young ? " · young orchard or vineyard (roots may not reach full depth yet)" : ""}</p>
     ${p.seq ? `<p class="muted small">Crops this water year: ${esc(p.seq)}</p>` : ""}
@@ -351,7 +356,7 @@ function render() {
     </section>
     <section><h3>Soils in this field</h3>${soilHtml}</section>`;
 
-  $("closeBtn").onclick = () => { map.setFeatureState({ source: "fields", id: S.sel }, { sel: false }); S.sel = null; body.hidden = true; $("panelEmpty").hidden = false; history.replaceState(null, "", location.pathname); };
+  $("closeBtn").onclick = () => { map.setFeatureState({ source: "fields", id: S.sel }, { sel: false }); S.sel = null; body.hidden = true; $("panelEmpty").hidden = false; history.replaceState(null, "", VIDEO ? "#video" : location.pathname); };
   $("cropSel").onchange = (e) => { const v = e.target.value; setPref(S.sel, "crop", v === p.kc_crop ? "" : v); render(); };
   if ($("ripped")) $("ripped").onchange = (e) => { setPref(S.sel, "ripped", e.target.checked ? 1 : ""); render(); };
 }
@@ -380,5 +385,12 @@ function about() {
   catch (e) { $("panelEmpty").innerHTML = `<h2>Could not load the map data</h2><p>${esc(e.message)}</p>`; return; }
   initMap(); legend();
   $("aboutBtn").onclick = about;
+  if (VIDEO) {
+    document.body.classList.add("video");
+    const f = VIDEO_FIELD && S.byId.get(decodeURIComponent(VIDEO_FIELD));
+    if (f) document.addEventListener("keydown", (e) => {
+      if ((e.key === "f" || e.key === "F") && e.target.tagName !== "SELECT") map.fitBounds(bbox(f.geometry), { padding: 160, maxZoom: 16, duration: 6000 });
+    });
+  }
   $("search").onkeydown = (e) => { if (e.key === "Enter" && e.target.value.trim()) select(e.target.value.trim(), true); };
 })();

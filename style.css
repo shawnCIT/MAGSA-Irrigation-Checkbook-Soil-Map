@@ -86,3 +86,6 @@ table.soils tr.dom + tr.note td { font-weight: 400; }
 table.soils th, table.soils td { padding-right: 4px; }
 
 .chart .grid { stroke: var(--line, #ddd); stroke-width: 0.6; }
+
+/* Video mode (#video): no Field ID box on screen */
+body.video #search { display: none; }
