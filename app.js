@@ -432,6 +432,11 @@ function about() {
   // Phones: Layers box starts closed (tap "Layers" to open), and the map credits start folded
   const PHONE = window.matchMedia("(max-width: 760px)").matches;
   if (PHONE) $("layers").open = false;
+  // Open and close the Layers box ourselves (Safari on iPhone does not always toggle <details> on a tap)
+  const lyrBox = $("layers");
+  lyrBox.querySelector("summary").addEventListener("click", (e) => { e.preventDefault(); lyrBox.open = !lyrBox.open; });
+  $("layersClose").onclick = () => { lyrBox.open = false; };
+  if (PHONE) map.on("click", () => { lyrBox.open = false; });
   const foldCredits = () => document.querySelectorAll(".maplibregl-ctrl-attrib.maplibregl-compact-show").forEach((el) => { el.classList.remove("maplibregl-compact-show"); el.removeAttribute("open"); });
   if (PHONE) { foldCredits(); map.once("load", foldCredits); setTimeout(foldCredits, 1500); }
   if (VIDEO) {
