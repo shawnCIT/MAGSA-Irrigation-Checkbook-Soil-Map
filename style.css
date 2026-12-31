@@ -57,12 +57,24 @@ details { margin-top: 6px; font-size: 13px; }
 .legendline .b { background: var(--eto); } .legendline .b2 { background: var(--oet); margin-left: 0; }
 .legendline .d { background: var(--etc); border-radius: 50%; margin-left: 8px; }
 dialog { max-width: 620px; border: 0; border-radius: 10px; box-shadow: 0 4px 30px rgba(0,0,0,.3); font-size: 14px; line-height: 1.45; }
+#layers summary { cursor: pointer; list-style: none; }
+#layers summary::-webkit-details-marker { display: none; }
+#layers summary::after { content: " ▾"; color: var(--muted); }
+#layers:not([open]) summary::after { content: " ▸"; }
+/* Phones: the page scrolls; the map on top, the panel below it; Layers box inside the map, closed at first */
 @media (max-width: 760px) {
-  main { flex-direction: column; }
-  #map { min-height: 55vh; }
-  #panel { width: 100%; border-left: 0; border-top: 1px solid var(--line); }
-  #layers { left: 10px; top: auto; bottom: 10px; }
-  header .title span { display: none; }
+  html, body { height: auto; }
+  body { display: block; }
+  header { padding: 6px 10px; gap: 8px; }
+  header h1 { font-size: 15px; line-height: 1.2; }
+  header .title span, header .long { display: none; }
+  header input { width: 96px; font-size: 16px; padding: 5px 8px; }
+  header button { padding: 5px 10px; }
+  main { display: block; }
+  #map { height: 60vh; height: 60svh; }
+  #layers { left: auto; right: 10px; top: 10px; max-height: calc(60svh - 20px); overflow-y: auto; min-width: 0; max-width: calc(100% - 70px); }
+  #panel { width: 100%; border-left: 0; border-top: 1px solid var(--line); overflow: visible; font-size: 15px; }
+  table.lyr { display: block; overflow-x: auto; }
 }
 
 table.kv tr.em td { font-weight: 700; color: var(--ink); }

@@ -429,6 +429,11 @@ function about() {
   catch (e) { $("panelEmpty").innerHTML = `<h2>Could not load the map data</h2><p>${esc(e.message)}</p>`; return; }
   initMap(); legend();
   $("aboutBtn").onclick = about;
+  // Phones: Layers box starts closed (tap "Layers" to open), and the map credits start folded
+  const PHONE = window.matchMedia("(max-width: 760px)").matches;
+  if (PHONE) $("layers").open = false;
+  const foldCredits = () => document.querySelectorAll(".maplibregl-ctrl-attrib.maplibregl-compact-show").forEach((el) => { el.classList.remove("maplibregl-compact-show"); el.removeAttribute("open"); });
+  if (PHONE) { foldCredits(); map.once("load", foldCredits); setTimeout(foldCredits, 1500); }
   if (VIDEO) {
     document.body.classList.add("video");
     const f = VIDEO_FIELD && S.byId.get(decodeURIComponent(VIDEO_FIELD));
