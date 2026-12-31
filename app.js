@@ -37,9 +37,10 @@ async function getJSON(url, optional) {
 
 // ---------- data ----------
 async function load() {
-  const [fields, soils, kc, meta, tex] = await Promise.all([
+  const [fields, soils, kc, meta, tex, layers] = await Promise.all([
     getJSON("data/fields.geojson"), getJSON("data/soil_units.json"), getJSON("data/kc_table.json"),
-    getJSON("data/meta.json", true), getJSON("data/soil_textures.json", true)]);
+    getJSON("data/meta.json", true), getJSON("data/soil_textures.json", true), getJSON("data/soil_layers.json", true)]);
+  S.layers = new Map(Object.entries((layers && layers.units) || {}));
   Object.assign(S, { fields, kc, meta: meta || {}, textures: (tex && tex.textures) || [] });
   S.soils = { steps: soils.steps_in, units: new Map(soils.units.map((u) => [String(u.mukey), u])) };
   S.kcByName = new Map(kc.map((c) => [c.crop, c]));
@@ -285,6 +286,47 @@ function legend() {
 }
 
 // ---------- panel ----------
+// ---------- soil layers (USDA soil survey horizons, data/soil_layers.json) ----------
+S.openLayers = new Set();
+const SALINE_EC = 4, SODIC_SAR = 13;   // USDA soil survey definitions (dS/m; SAR)
+const hasLayers = (g) => g.units.some((x) => (S.layers.get(String(x.u.mukey)) || {}).layers?.length);
+const v = (x, nd) => (x == null ? "–" : nd == null ? String(x) : Number(x).toFixed(nd));
+function layersHtml(g) {
+  let salt = false, sod = false;
+  const parts = g.units.map((x) => {
+    const L = (S.layers.get(String(x.u.mukey)) || {}).layers || [];
+    if (!L.length) return "";
+    const depth = (l) => `${v(l.top_in, 0)}–${v(l.bot_in, 0)}`;
+    const water = L.map((l) => `<tr><td>${depth(l)}</td><td class="tx">${esc((l.texture || "").toLowerCase())}</td><td>${v(l.aw_in_ft, 2)}</td><td>${v(l.sand, 0)}/${v(l.silt, 0)}/${v(l.clay, 0)}</td><td>${v(l.om, 2)}</td><td>${v(l.bd, 2)}</td><td>${v(l.ksat_in_hr, 2)}</td></tr>`).join("");
+    const chem = L.map((l) => {
+      const s1 = l.ec != null && l.ec >= SALINE_EC, s2 = l.sar != null && l.sar >= SODIC_SAR; salt ||= s1; sod ||= s2;
+      return `<tr><td>${depth(l)}</td><td class="${s1 ? "hi" : ""}">${v(l.ec, 1)}</td><td class="${s2 ? "hi" : ""}">${v(l.sar, 0)}</td><td>${v(l.ph, 1)}</td><td>${v(l.caco3, 0)}</td><td>${v(l.gypsum, 0)}</td><td>${v(l.cec, 1)}</td></tr>`;
+    }).join("");
+    return `<div class="lyrunit"><b>${esc(x.u.musym)}</b> ${esc(x.u.muname || "")} <span class="muted">(${Math.round(x.pct)}% of the field)</span>
+      <table class="lyr"><tr><th>Depth (in)</th><th class="tx">Texture</th><th>Avail. water (in/ft)</th><th>Sand/silt/clay (%)</th><th>Organic matter (%)</th><th>Bulk density (g/cm³)</th><th>Ksat (in/hr)</th></tr>${water}</table>
+      <table class="lyr"><tr><th>Depth (in)</th><th>EC (dS/m)</th><th>SAR</th><th>pH</th><th>CaCO₃ (%)</th><th>Gypsum (%)</th><th>CEC (meq/100 g)</th></tr>${chem}</table></div>`;
+  }).join("");
+  const flags = [salt ? `<span class="hi">saline</span> (EC ${SALINE_EC} dS/m or more)` : "", sod ? `<span class="hi">sodic</span> (SAR ${SODIC_SAR} or more)` : ""].filter(Boolean);
+  return parts + `<p class="muted small">${flags.length ? `Layers marked ${flags.join(" and ")}, by USDA soil survey definitions. ` : ""}Typical values from the USDA soil survey for the main soil of each map unit, not a test of your field. For your own field, take soil samples. Water contents at 1/10, 1/3 and 15 bar and at saturation, and rock fragments, are in the CSV download.</p>`;
+}
+function downloadCsv(f) {
+  const s = soilSummary(f); if (!s) return;
+  const cols = [["series", "Soil series"], ["musym", "Map unit symbol"], ["muname", "Map unit name"], ["pct", "Share of field (%)"],
+    ["name", "Layer"], ["top_in", "Top (in)"], ["bot_in", "Bottom (in)"], ["texture", "Texture"], ["aw_in_ft", "Available water (in/ft)"],
+    ["sand", "Sand (%)"], ["silt", "Silt (%)"], ["clay", "Clay (%)"], ["om", "Organic matter (%)"], ["bd", "Bulk density (g/cm3)"],
+    ["w10", "Water at 1/10 bar (% vol)"], ["w33", "Water at 1/3 bar (% vol)"], ["w1500", "Water at 15 bar (% vol)"], ["wsat", "Water at saturation (% vol)"],
+    ["ksat_in_hr", "Ksat (in/hr)"], ["caco3", "CaCO3 (%)"], ["gypsum", "Gypsum (%)"], ["sar", "SAR"], ["cec", "CEC-7 (meq/100 g)"],
+    ["ec", "EC (dS/m)"], ["ph", "pH (1:1 water)"], ["frag", "Rock fragments (% vol)"]];
+  const q = (x) => (x == null ? "" : /[",\n]/.test(String(x)) ? `"${String(x).replace(/"/g, '""')}"` : String(x));
+  const lines = [cols.map((c) => q(c[1])).join(",")];
+  for (const g of s.groups) for (const x of g.units) for (const l of (S.layers.get(String(x.u.mukey)) || {}).layers || [])
+    lines.push(cols.map(([k]) => q(k === "series" ? g.series : k === "musym" ? x.u.musym : k === "muname" ? x.u.muname : k === "pct" ? Math.round(x.pct) : l[k])).join(","));
+  lines.push("", q("Typical values from the USDA-NRCS soil survey (SSURGO, Soil Data Access) for the main soil of each map unit; not a test of this field."));
+  const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = VIDEO ? "soil_data_field.csv" : `soil_data_field_${f.properties.fid}.csv`; a.click(); URL.revokeObjectURL(a.href);
+}
+
 function render() {
   const f = S.byId.get(S.sel), p = f.properties, pr = prefs(S.sel);
   if (pr.crop && !S.kcByName.has(pr.crop)) delete pr.crop;            // crop removed from the crop table
@@ -310,7 +352,8 @@ function render() {
       const cells = crop ? `<td>${fmt(r.rz / 12, 1)} ft</td><td>${inch(r.taw, 1)}</td><td>${inch(r.taw * mad, 1)}</td>` : `<td>${inch(g.aws60, 1)}</td>`;
       const cb = checkbookTexture(g.texture);
       return `<tr class="${i === 0 ? "dom" : ""}"><td>${esc(g.series)}${i === 0 && soil.dominant ? " ★" : ""} <span class="muted">(${g.musyms.map(esc).join(", ")})</span></td><td>${Math.round(g.pct)}%</td>${cells}</tr>
-        <tr class="note"><td colspan="${ncol}">${esc((g.texture || "").toLowerCase())}${cb ? ` (checkbook: ${esc(cb.texture.toLowerCase())})` : ""} · ${layerText(g)} · available water to 5 ft ${inch(g.aws60, 1)} · Ksat ${fmt(g.ksat)} in/hr</td></tr>`;
+        <tr class="note"><td colspan="${ncol}">${esc((g.texture || "").toLowerCase())}${cb ? ` (checkbook: ${esc(cb.texture.toLowerCase())})` : ""} · ${layerText(g)} · available water to 5 ft ${inch(g.aws60, 1)} · Ksat ${fmt(g.ksat)} in/hr${hasLayers(g) ? ` · <a href="#" class="lyr" data-s="${esc(g.series)}">Soil layers ${S.openLayers.has(g.series) ? "▾" : "▸"}</a>` : ""}</td></tr>
+        ${hasLayers(g) && S.openLayers.has(g.series) ? `<tr class="layers"><td colspan="${ncol}">${layersHtml(g)}</td></tr>` : ""}`;
     }).join("");
     const domNote = soil.dominant
       ? `<p class="muted small">★ Main soil: it covers ${DOMINANT_PCT}% or more of the field.</p>`
@@ -335,6 +378,7 @@ function render() {
       ${soil.groups.length > 6 ? `<p class="muted">+ ${soil.groups.length - 6} more soils</p>` : ""}
       ${domNote}${zoneNote}${ripHtml}${cbHtml}
       ${crop ? `<p class="muted small">Root zone: the crop's full root depth from the crop table (${fmt(cropRd / 12, 1)} ft for ${esc(crop.crop)}), stopped by a hardpan or compacted layer unless the field was ripped. Use (MAD): the water the crop can use before you irrigate (${Math.round(mad * 100)}%).</p>` : ""}
+      ${S.layers.size ? `<p><button class="ghost dl" id="dlBtn">Download soil data for this field (CSV)</button></p>` : ""}
       <p class="muted small">Ksat is the soil survey’s estimate for the surface layer: a rough guide to how fast water enters. Actual intake on your farm can be quite different (tillage, compaction, crusting, water quality).</p>`;
   }
 
@@ -357,6 +401,9 @@ function render() {
     <section><h3>Soils in this field</h3>${soilHtml}</section>`;
 
   $("closeBtn").onclick = () => { map.setFeatureState({ source: "fields", id: S.sel }, { sel: false }); S.sel = null; body.hidden = true; $("panelEmpty").hidden = false; history.replaceState(null, "", VIDEO ? "#video" : location.pathname); };
+  body.querySelectorAll("a.lyr").forEach((a) => a.onclick = (e) => {
+    e.preventDefault(); const k = a.dataset.s; S.openLayers.has(k) ? S.openLayers.delete(k) : S.openLayers.add(k); render(); });
+  if ($("dlBtn")) $("dlBtn").onclick = () => downloadCsv(f);
   $("cropSel").onchange = (e) => { const v = e.target.value; setPref(S.sel, "crop", v === p.kc_crop ? "" : v); render(); };
   if ($("ripped")) $("ripped").onchange = (e) => { setPref(S.sel, "ripped", e.target.checked ? 1 : ""); render(); };
 }
