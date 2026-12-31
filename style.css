@@ -1,0 +1,88 @@
+:root {
+  --ink: #1d2a24; --muted: #66736d; --line: #dfe5e1; --bg: #f6f8f6; --accent: #1f6f4a;
+  --eto: #6aa7d8; --etc: #d9534f; --oet: #8fbf6a; --warn: #9a5b00;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { display: flex; flex-direction: column; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 16px; background: #173d2c; color: #fff; }
+header h1 { font-size: 18px; margin: 0; }
+header .title span { font-size: 13px; opacity: .8; }
+header .tools { display: flex; gap: 8px; }
+header input { padding: 6px 10px; border-radius: 6px; border: 0; width: 140px; font-size: 14px; }
+button { font: inherit; cursor: pointer; border-radius: 6px; padding: 6px 12px; border: 1px solid var(--line); background: #fff; }
+button.ghost { background: transparent; color: inherit; border-color: rgba(255,255,255,.4); }
+main { flex: 1; display: flex; min-height: 0; position: relative; }
+#map { flex: 1; }
+.card { background: rgba(255,255,255,.95); border-radius: 8px; box-shadow: 0 1px 6px rgba(0,0,0,.25); padding: 10px 12px; font-size: 13px; }
+#layers { position: absolute; left: 50px; top: 10px; min-width: 190px; }
+#layers label { display: block; margin: 3px 0; }
+#legend { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 6px; }
+#legend div { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
+#legend i { width: 14px; height: 10px; border-radius: 2px; display: inline-block; border: 1px solid rgba(0,0,0,.2); }
+#legend .sub { margin-top: 6px; font-weight: 600; }
+#etoBadge { margin-top: 6px; font-size: 12px; }
+#panel { width: clamp(400px, 30vw, 500px); max-width: 100%; overflow-y: auto; background: #fff; border-left: 1px solid var(--line); padding: 14px 16px 30px; font-size: 14px; }
+#panel h2 { font-size: 18px; margin: 0 0 4px; }
+#panel h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--accent); margin: 0 0 6px; }
+#panel section { border-top: 1px solid var(--line); padding: 12px 0 6px; }
+.ph { display: flex; justify-content: space-between; align-items: center; }
+.close { color: var(--ink); border: 0; font-size: 22px; line-height: 1; padding: 0 6px; }
+.crop { font-size: 16px; font-weight: 600; margin: 2px 0; }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+.warn { color: var(--warn); font-size: 13px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 6px 0; }
+.row { white-space: nowrap; }
+.row select, .row input { flex: 1 1 auto; min-width: 0; max-width: 64%; padding: 5px 6px; font: inherit; border: 1px solid var(--line); border-radius: 6px; text-overflow: ellipsis; }
+.kcline { margin: 8px 0 4px; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 13.5px; }
+table.kv td, table.kv th { padding: 3px 4px; border-bottom: 1px solid #eef1ef; text-align: right; }
+table.kv td:first-child, table.kv th:first-child { text-align: left; color: var(--muted); }
+table.kv th { font-weight: 600; font-size: 12px; }
+table.soils th, table.soils td { text-align: left; padding: 3px 4px; border-bottom: 1px solid #eef1ef; font-size: 13px; }
+table.soils td:last-child, table.soils th:last-child { text-align: right; }
+details { margin-top: 6px; font-size: 13px; }
+.chart { width: 100%; height: auto; display: block; margin-top: 6px; }
+.chart .bar { fill: var(--eto); }
+.chart .bar2 { fill: var(--oet); }
+.chart .dot { fill: var(--etc); }
+.chart .line { fill: none; stroke: var(--etc); stroke-width: 1.5; }
+.chart .ndvi { fill: none; stroke: #2e7d32; stroke-width: 1.5; }
+.chart .ndvidot { fill: #2e7d32; }
+.chart .ax, .chart .na { font-size: 9px; fill: var(--muted); }
+.legendline { font-size: 12px; color: var(--muted); margin: 2px 0; display: flex; align-items: center; gap: 5px; }
+.legendline i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.legendline .b { background: var(--eto); } .legendline .b2 { background: var(--oet); margin-left: 0; }
+.legendline .d { background: var(--etc); border-radius: 50%; margin-left: 8px; }
+dialog { max-width: 620px; border: 0; border-radius: 10px; box-shadow: 0 4px 30px rgba(0,0,0,.3); font-size: 14px; line-height: 1.45; }
+@media (max-width: 760px) {
+  main { flex-direction: column; }
+  #map { min-height: 55vh; }
+  #panel { width: 100%; border-left: 0; border-top: 1px solid var(--line); }
+  #layers { left: 10px; top: auto; bottom: 10px; }
+  header .title span { display: none; }
+}
+
+table.kv tr.em td { font-weight: 700; color: var(--ink); }
+table.kv.gross td, table.kv.gross th { text-align: right; }
+table.kv.gross td:first-child { text-align: left; }
+.em-box { background: #eef6f0; border-left: 3px solid var(--accent); padding: 6px 10px; margin: 8px 0; }
+.pair { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; max-width: 64%; }
+.pair input { width: 60px; padding: 5px 6px; font: inherit; border: 1px solid var(--line); border-radius: 6px; }
+.chart .rain { fill: #3a9bb5; }
+.legendline .r { background: #3a9bb5; margin-left: 8px; }
+table.kv td:not(:first-child) { white-space: nowrap; }
+.small-btn { font-size: 12px; padding: 2px 8px; margin-left: 6px; }
+
+/* soil notes and options */
+tr.note td { font-size: 12px; color: var(--muted); padding-top: 0; line-height: 1.35; }
+label.check { display: flex; gap: 6px; align-items: flex-start; font-size: 13px; margin: 8px 0; cursor: pointer; }
+label.check input { margin-top: 2px; }
+
+table.soils tr.dom td { font-weight: 600; }
+table.soils tr.dom + tr.note td { font-weight: 400; }
+table.soils th, table.soils td { padding-right: 4px; }
+
+.chart .grid { stroke: var(--line, #ddd); stroke-width: 0.6; }

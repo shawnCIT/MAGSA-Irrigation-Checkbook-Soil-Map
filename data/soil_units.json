@@ -1,0 +1,2618 @@
+{
+"steps_in": [
+12,
+24,
+36,
+48,
+60,
+72
+],
+"units": [
+{
+"mukey": "463336",
+"musym": "CaA",
+"muname": "Cajon loamy sand, 0 to 1 percent slopes",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat excessively drained",
+"compname": "Cajon",
+"comppct": 85,
+"texture": "Loamy sand",
+"ksat_surf_inhr": 13.04,
+"ksat_min_inhr": 13.036,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.2,
+2.16,
+3.12,
+4.08,
+5.02,
+5.02
+],
+"aws0150_in": 4.96
+},
+{
+"mukey": "463337",
+"musym": "CaaA",
+"muname": "Cajon loamy sand, slightly saline-alkali, 0 to 1 percent slopes",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat excessively drained",
+"compname": "Cajon",
+"comppct": 85,
+"texture": "Loamy sand",
+"ksat_surf_inhr": 13.04,
+"ksat_min_inhr": 13.036,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.2,
+2.16,
+3.12,
+4.08,
+5.02,
+5.02
+],
+"aws0150_in": 4.96
+},
+{
+"mukey": "463351",
+"musym": "CfA",
+"muname": "Chino fine sandy loam, 0 to 1 percent slopes",
+"hydgrpdcd": "C",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Chino",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.383,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.92,
+3.96,
+6.0,
+8.04,
+10.06,
+10.06
+],
+"aws0150_in": 9.92
+},
+{
+"mukey": "463394",
+"musym": "EdA",
+"muname": "El Peco-Dinuba fine sandy loams, strongly saline alkali, 0 to 1 percent slopes",
+"hydgrpdcd": "C",
+"drclassdcd": "Moderately well drained",
+"compname": "Dinuba",
+"comppct": 41,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.129,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.08,
+2.16,
+3.24,
+4.32,
+5.39,
+5.39
+],
+"aws0150_in": 4.8
+},
+{
+"mukey": "463421",
+"musym": "GbA",
+"muname": "Grangeville fine sandy loam, slightly saline-alkali, 0 to 1 percent slopes",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Grangeville",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 3.97,
+"ksat_min_inhr": 3.968,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.57,
+3.05,
+4.13,
+5.21,
+6.28,
+6.28
+],
+"aws0150_in": 6.21
+},
+{
+"mukey": "463429",
+"musym": "GnA",
+"muname": "Grangeville sandy loam, slightly saline-alkali, 0 to 1 percent slopes",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Grangeville",
+"comppct": 85,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 3.97,
+"ksat_min_inhr": 3.968,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.57,
+3.05,
+4.13,
+5.21,
+6.28,
+6.28
+],
+"aws0150_in": 6.21
+},
+{
+"mukey": "463477",
+"musym": "PdA",
+"muname": "Pachappa sandy loam, slightly saline-alkali, 0 to 1 percent slopes",
+"hydgrpdcd": "B",
+"drclassdcd": "Well drained",
+"compname": "Pachappa",
+"comppct": 85,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 1.275,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.56,
+3.41,
+5.09,
+6.53,
+7.59,
+7.59
+],
+"aws0150_in": 7.52
+},
+{
+"mukey": "463528",
+"musym": "ToA",
+"muname": "Traver loam, strongly saline-alkali, 0 to 1 percent slopes",
+"hydgrpdcd": "B",
+"drclassdcd": "Moderately well drained",
+"compname": "Traver",
+"comppct": 85,
+"texture": "Loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 1.275,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.08,
+2.16,
+3.24,
+4.32,
+5.4,
+5.78
+],
+"aws0150_in": 5.31
+},
+{
+"mukey": "463529",
+"musym": "TpA",
+"muname": "Traver-Chino complex, slightly saline alkali, 0 to 1 percent slopes",
+"hydgrpdcd": "B",
+"drclassdcd": "Moderately well drained",
+"compname": "Traver",
+"comppct": 41,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 1.275,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.29,
+2.61,
+3.93,
+5.25,
+6.57,
+7.03
+],
+"aws0150_in": 8.15
+},
+{
+"mukey": "463546",
+"musym": "W",
+"muname": "Water",
+"hydgrpdcd": "D",
+"drclassdcd": null,
+"compname": "Water",
+"comppct": 100,
+"texture": null,
+"ksat_surf_inhr": null,
+"ksat_min_inhr": null,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"aws0150_in": null
+},
+{
+"mukey": "463561",
+"musym": "WvA",
+"muname": "Wunjey very fine sandy loam, moderately saline-alkali, 0 to 1 percent slopes",
+"hydgrpdcd": "B",
+"drclassdcd": "Well drained",
+"compname": "Wunjey",
+"comppct": 85,
+"texture": "Very fine sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 1.275,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.2,
+2.4,
+3.72,
+5.04,
+6.34,
+6.34
+],
+"aws0150_in": 6.26
+},
+{
+"mukey": "463562",
+"musym": "WxA",
+"muname": "Wunjey very fine sandy loam, strongly saline-alkali, 0 to 1 percent slopes",
+"hydgrpdcd": "B",
+"drclassdcd": "Well drained",
+"compname": "Wunjey",
+"comppct": 85,
+"texture": "Very fine sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 1.275,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+0.96,
+1.92,
+3.0,
+4.08,
+5.15,
+5.15
+],
+"aws0150_in": 5.07
+},
+{
+"mukey": "463563",
+"musym": "WyB",
+"muname": "Wunjey very fine sandy loam, strongly saline-alkali, channeled, 1 to 8 percent slopes",
+"hydgrpdcd": "C",
+"drclassdcd": "Well drained",
+"compname": "Wunjey",
+"comppct": 85,
+"texture": "Very fine sandy loam",
+"ksat_surf_inhr": 3.97,
+"ksat_min_inhr": 0.383,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+0.96,
+1.92,
+3.0,
+4.08,
+5.15,
+5.15
+],
+"aws0150_in": 5.07
+},
+{
+"mukey": "464225",
+"musym": "Bs",
+"muname": "Borden loam, saline-alkali",
+"hydgrpdcd": "C",
+"drclassdcd": "Well drained",
+"compname": "Borden",
+"comppct": 85,
+"texture": "Loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.383,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.85,
+3.77,
+5.63,
+7.13,
+8.56,
+8.56
+],
+"aws0150_in": 8.46
+},
+{
+"mukey": "464226",
+"musym": "Bt",
+"muname": "Borden loam, moderately deep",
+"hydgrpdcd": "C",
+"drclassdcd": "Well drained",
+"compname": "Borden",
+"comppct": 85,
+"texture": "Loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.129,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.85,
+3.77,
+5.63,
+7.62,
+9.64,
+9.64
+],
+"aws0150_in": 9.5
+},
+{
+"mukey": "464227",
+"musym": "Bu",
+"muname": "Borden loam, moderately deep, saline alkali",
+"hydgrpdcd": "C",
+"drclassdcd": "Well drained",
+"compname": "Borden",
+"comppct": 85,
+"texture": "Loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.129,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.85,
+3.77,
+5.63,
+7.62,
+9.64,
+9.64
+],
+"aws0150_in": 9.5
+},
+{
+"mukey": "464228",
+"musym": "Ca",
+"muname": "Cajon loamy coarse sand",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat excessively drained",
+"compname": "Cajon",
+"comppct": 85,
+"texture": "Loamy coarse sand",
+"ksat_surf_inhr": 13.04,
+"ksat_min_inhr": 13.036,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+0.94,
+1.9,
+2.86,
+3.82,
+4.77,
+4.77
+],
+"aws0150_in": 4.7
+},
+{
+"mukey": "464229",
+"musym": "Cb",
+"muname": "Cajon loamy coarse sand, saline-alkali",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat excessively drained",
+"compname": "Cajon",
+"comppct": 85,
+"texture": "Loamy coarse sand",
+"ksat_surf_inhr": 13.04,
+"ksat_min_inhr": 13.036,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+0.94,
+1.9,
+2.86,
+3.82,
+4.77,
+4.77
+],
+"aws0150_in": 4.7
+},
+{
+"mukey": "464230",
+"musym": "Cc",
+"muname": "Cajon coarse sandy loam",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat excessively drained",
+"compname": "Cajon",
+"comppct": 85,
+"texture": "Coarse sandy loam",
+"ksat_surf_inhr": 3.97,
+"ksat_min_inhr": 3.968,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.31,
+2.27,
+3.23,
+4.19,
+5.14,
+5.14
+],
+"aws0150_in": 5.08
+},
+{
+"mukey": "464231",
+"musym": "Cd",
+"muname": "Cajon coarse sandy loam, saline alkali",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat excessively drained",
+"compname": "Cajon",
+"comppct": 85,
+"texture": "Coarse sandy loam",
+"ksat_surf_inhr": 3.97,
+"ksat_min_inhr": 3.968,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.31,
+2.27,
+3.23,
+4.19,
+5.14,
+5.14
+],
+"aws0150_in": 5.08
+},
+{
+"mukey": "464232",
+"musym": "Ce",
+"muname": "Cajon coarse sandy loam, moderately deep, saline alkali",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat excessively drained",
+"compname": "Cajon",
+"comppct": 85,
+"texture": "Coarse sandy loam",
+"ksat_surf_inhr": 3.97,
+"ksat_min_inhr": 0.129,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.17,
+2.13,
+3.09,
+4.6,
+6.38,
+6.38
+],
+"aws0150_in": 6.26
+},
+{
+"mukey": "464233",
+"musym": "CfA",
+"muname": "Calhi loamy sand, 0 to 3 percent slopes",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat excessively drained",
+"compname": "Calhi",
+"comppct": 85,
+"texture": "Loamy sand",
+"ksat_surf_inhr": 13.04,
+"ksat_min_inhr": 13.036,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+0.84,
+1.68,
+2.52,
+3.36,
+4.13,
+4.13
+],
+"aws0150_in": 4.08
+},
+{
+"mukey": "464234",
+"musym": "CfB",
+"muname": "Calhi loamy sand, 3 to 9 percent slopes",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat excessively drained",
+"compname": "Calhi",
+"comppct": 80,
+"texture": "Loamy sand",
+"ksat_surf_inhr": 13.04,
+"ksat_min_inhr": 13.036,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+0.84,
+1.68,
+2.52,
+3.36,
+4.13,
+4.13
+],
+"aws0150_in": 4.08
+},
+{
+"mukey": "464235",
+"musym": "CgA",
+"muname": "Calhi loamy sand, moderately deep, 0 to 3 percent slopes",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat excessively drained",
+"compname": "Calhi",
+"comppct": 85,
+"texture": "Loamy sand",
+"ksat_surf_inhr": 13.04,
+"ksat_min_inhr": 0.129,
+"restrict_in": 40.0,
+"restrictions": [
+{
+"kind": "Strongly contrasting textural stratification",
+"hard": "noncoherent",
+"top_in": 40
+}
+],
+"aws_in": [
+0.84,
+1.68,
+2.52,
+4.07,
+5.96,
+5.96
+],
+"aws0150_in": 5.83
+},
+{
+"mukey": "464242",
+"musym": "Cn",
+"muname": "Chino fine sandy loam",
+"hydgrpdcd": "C",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Chino",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.383,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.68,
+3.31,
+3.31,
+3.31,
+3.31,
+3.31
+],
+"aws0150_in": 3.31
+},
+{
+"mukey": "464243",
+"musym": "Co",
+"muname": "Chino fine sandy loam, saline-alkali",
+"hydgrpdcd": "C",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Chino",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.383,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.08,
+2.28,
+3.48,
+4.68,
+5.87,
+5.87
+],
+"aws0150_in": 5.79
+},
+{
+"mukey": "464244",
+"musym": "Cp",
+"muname": "Chino fine sandy loam, moderately deep, saline-alkali",
+"hydgrpdcd": "C",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Chino",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.129,
+"restrict_in": 40.0,
+"restrictions": [
+{
+"kind": "Abrupt textural change",
+"hard": "noncoherent",
+"top_in": 40
+}
+],
+"aws_in": [
+1.08,
+2.28,
+3.48,
+4.68,
+5.87,
+5.87
+],
+"aws0150_in": 5.79
+},
+{
+"mukey": "464245",
+"musym": "Cr",
+"muname": "Chino loam",
+"hydgrpdcd": "C",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Chino",
+"comppct": 85,
+"texture": "Loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.383,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+2.03,
+3.66,
+3.66,
+3.66,
+3.66,
+3.66
+],
+"aws0150_in": 3.66
+},
+{
+"mukey": "464246",
+"musym": "Cs",
+"muname": "Chino loam, saline-alkali",
+"hydgrpdcd": "C",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Chino",
+"comppct": 85,
+"texture": "Loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.383,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.08,
+2.28,
+3.48,
+4.68,
+5.87,
+5.87
+],
+"aws0150_in": 5.79
+},
+{
+"mukey": "464269",
+"musym": "DeB",
+"muname": "Delhi sand, 3 to 9 percent slopes",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat excessively drained",
+"compname": "Delhi",
+"comppct": 85,
+"texture": "Sand",
+"ksat_surf_inhr": 13.04,
+"ksat_min_inhr": 13.036,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+0.89,
+1.85,
+2.81,
+3.77,
+4.72,
+4.72
+],
+"aws0150_in": 4.65
+},
+{
+"mukey": "464271",
+"musym": "DhB",
+"muname": "Delhi loamy sand, 3 to 9 percent slopes",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat excessively drained",
+"compname": "Delhi",
+"comppct": 85,
+"texture": "Loamy sand",
+"ksat_surf_inhr": 13.04,
+"ksat_min_inhr": 13.036,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+0.96,
+1.92,
+2.88,
+3.84,
+4.79,
+4.79
+],
+"aws0150_in": 4.72
+},
+{
+"mukey": "464273",
+"musym": "Dm",
+"muname": "Dello loamy sand",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Dello",
+"comppct": 85,
+"texture": "Loamy sand",
+"ksat_surf_inhr": 13.04,
+"ksat_min_inhr": 13.036,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.04,
+2.0,
+2.95,
+3.55,
+4.15,
+4.15
+],
+"aws0150_in": 4.11
+},
+{
+"mukey": "464274",
+"musym": "Dn",
+"muname": "Dello sandy loam",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Dello",
+"comppct": 85,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 3.97,
+"ksat_min_inhr": 3.968,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.35,
+2.31,
+3.27,
+3.87,
+4.46,
+4.46
+],
+"aws0150_in": 4.42
+},
+{
+"mukey": "464278",
+"musym": "Ec",
+"muname": "El Peco sandy loam",
+"hydgrpdcd": "C",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "El Peco",
+"comppct": 85,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.007,
+"restrict_in": 23.0,
+"restrictions": [
+{
+"kind": "Duripan",
+"hard": "Indurated",
+"top_in": 23
+}
+],
+"aws_in": [
+0.96,
+1.83,
+2.06,
+3.02,
+3.97,
+3.97
+],
+"aws0150_in": 3.91
+},
+{
+"mukey": "464279",
+"musym": "Ed",
+"muname": "El Peco fine sandy loam",
+"hydgrpdcd": "C",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "El Peco",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.007,
+"restrict_in": 23.0,
+"restrictions": [
+{
+"kind": "Duripan",
+"hard": "Indurated",
+"top_in": 23
+}
+],
+"aws_in": [
+0.96,
+1.83,
+2.06,
+3.02,
+3.97,
+3.97
+],
+"aws0150_in": 3.91
+},
+{
+"mukey": "464280",
+"musym": "Ep",
+"muname": "El Peco loam",
+"hydgrpdcd": "C",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "El Peco",
+"comppct": 85,
+"texture": "Loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.007,
+"restrict_in": 23.0,
+"restrictions": [
+{
+"kind": "Duripan",
+"hard": "Indurated",
+"top_in": 23
+}
+],
+"aws_in": [
+1.06,
+1.93,
+2.16,
+3.12,
+4.07,
+4.07
+],
+"aws0150_in": 4.0
+},
+{
+"mukey": "464299",
+"musym": "Fm",
+"muname": "Foster sandy loam",
+"hydgrpdcd": "B",
+"drclassdcd": "Poorly drained",
+"compname": "Foster",
+"comppct": 85,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 3.97,
+"ksat_min_inhr": 1.275,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.56,
+3.2,
+4.64,
+5.84,
+7.02,
+7.02
+],
+"aws0150_in": 6.94
+},
+{
+"mukey": "464303",
+"musym": "Fr",
+"muname": "Foster loam, moderately deep, saline-alkali",
+"hydgrpdcd": "C",
+"drclassdcd": "Poorly drained",
+"compname": "Foster",
+"comppct": 85,
+"texture": "Loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.071,
+"restrict_in": 30.0,
+"restrictions": [
+{
+"kind": "Duripan",
+"hard": "Indurated",
+"top_in": 30
+}
+],
+"aws_in": [
+1.8,
+3.36,
+4.07,
+4.07,
+4.07,
+4.07
+],
+"aws0150_in": 4.07
+},
+{
+"mukey": "464304",
+"musym": "Fs",
+"muname": "Fresno sandy loam",
+"hydgrpdcd": "D",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Fresno",
+"comppct": 85,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.007,
+"restrict_in": 21.0,
+"restrictions": [
+{
+"kind": "Duripan",
+"hard": "Indurated",
+"top_in": 21
+}
+],
+"aws_in": [
+1.2,
+2.18,
+2.98,
+4.18,
+5.38,
+5.68
+],
+"aws0150_in": 5.29
+},
+{
+"mukey": "464305",
+"musym": "Ft",
+"muname": "Fresno sandy loam, shallow",
+"hydgrpdcd": "D",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Fresno",
+"comppct": 85,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.007,
+"restrict_in": 18.0,
+"restrictions": [
+{
+"kind": "Duripan",
+"hard": "Indurated",
+"top_in": 18
+}
+],
+"aws_in": [
+1.2,
+1.87,
+3.07,
+4.27,
+5.46,
+5.46
+],
+"aws0150_in": 5.38
+},
+{
+"mukey": "464306",
+"musym": "Fu",
+"muname": "Fresno fine sandy loam",
+"hydgrpdcd": "D",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Fresno",
+"comppct": 80,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.007,
+"restrict_in": 21.0,
+"restrictions": [
+{
+"kind": "Duripan",
+"hard": "Indurated",
+"top_in": 21
+}
+],
+"aws_in": [
+1.2,
+2.18,
+2.98,
+4.18,
+5.38,
+5.68
+],
+"aws0150_in": 5.29
+},
+{
+"mukey": "464307",
+"musym": "Fv",
+"muname": "Fresno fine sandy loam, shallow",
+"hydgrpdcd": "D",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Fresno",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.007,
+"restrict_in": 18.0,
+"restrictions": [
+{
+"kind": "Duripan",
+"hard": "Indurated",
+"top_in": 18
+}
+],
+"aws_in": [
+1.2,
+1.87,
+3.07,
+4.27,
+5.46,
+5.46
+],
+"aws0150_in": 5.38
+},
+{
+"mukey": "464308",
+"musym": "Fw",
+"muname": "Fresno clay loam",
+"hydgrpdcd": "D",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Fresno",
+"comppct": 85,
+"texture": "Clay loam",
+"ksat_surf_inhr": 0.08,
+"ksat_min_inhr": 0.001,
+"restrict_in": 18.0,
+"restrictions": [
+{
+"kind": "Duripan",
+"hard": "Indurated",
+"top_in": 18
+}
+],
+"aws_in": [
+1.38,
+2.11,
+3.67,
+5.23,
+6.77,
+6.77
+],
+"aws0150_in": 6.67
+},
+{
+"mukey": "464309",
+"musym": "Fx",
+"muname": "Fresno-Traver complex",
+"hydgrpdcd": "D",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Fresno",
+"comppct": 50,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.007,
+"restrict_in": 21.0,
+"restrictions": [
+{
+"kind": "Duripan",
+"hard": "Indurated",
+"top_in": 21
+}
+],
+"aws_in": [
+1.2,
+2.18,
+2.98,
+4.18,
+5.38,
+5.68
+],
+"aws0150_in": 5.54
+},
+{
+"mukey": "464312",
+"musym": "Ga",
+"muname": "Grangeville sandy loam",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Grangeville",
+"comppct": 85,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 3.97,
+"ksat_min_inhr": 3.968,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.6,
+3.28,
+4.96,
+6.64,
+8.3,
+8.3
+],
+"aws0150_in": 8.19
+},
+{
+"mukey": "464314",
+"musym": "Ge",
+"muname": "Grangeville sandy loam, sandy substratum",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Grangeville",
+"comppct": 85,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 3.97,
+"ksat_min_inhr": 3.968,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.56,
+3.12,
+4.68,
+5.61,
+6.2,
+6.2
+],
+"aws0150_in": 6.17
+},
+{
+"mukey": "464315",
+"musym": "Gf",
+"muname": "Grangeville fine sandy loam, 0 to 1 percent slopes",
+"hydgrpdcd": "B/D",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Grangeville",
+"comppct": 90,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 7.79,
+"ksat_min_inhr": 0.779,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.08,
+2.16,
+3.24,
+4.32,
+5.39,
+5.39
+],
+"aws0150_in": 5.2
+},
+{
+"mukey": "464316",
+"musym": "Gg",
+"muname": "Grangeville fine sandy loam, saline alkali",
+"hydgrpdcd": "B",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Grangeville",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 3.97,
+"ksat_min_inhr": 1.275,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.6,
+3.28,
+4.96,
+6.64,
+8.3,
+8.3
+],
+"aws0150_in": 8.19
+},
+{
+"mukey": "464320",
+"musym": "Gm",
+"muname": "Grangeville fine sandy loam, sandy substratum",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Grangeville",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 3.97,
+"ksat_min_inhr": 3.968,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.56,
+3.12,
+4.68,
+5.61,
+6.2,
+6.2
+],
+"aws0150_in": 6.17
+},
+{
+"mukey": "464321",
+"musym": "Gn",
+"muname": "Grangeville fine sandy loam, hard substratum",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Grangeville",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 3.97,
+"ksat_min_inhr": 0.071,
+"restrict_in": 40.0,
+"restrictions": [
+{
+"kind": "Duripan",
+"hard": "Indurated",
+"top_in": 40
+}
+],
+"aws_in": [
+1.56,
+3.12,
+4.68,
+5.22,
+5.22,
+5.22
+],
+"aws0150_in": 5.22
+},
+{
+"mukey": "464322",
+"musym": "Go",
+"muname": "Grangeville fine sandy loam, hard substratum, saline-alkali",
+"hydgrpdcd": "B",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Grangeville",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 3.97,
+"ksat_min_inhr": 0.071,
+"restrict_in": 40.0,
+"restrictions": [
+{
+"kind": "Duripan",
+"hard": "Indurated",
+"top_in": 40
+}
+],
+"aws_in": [
+1.2,
+2.4,
+3.6,
+4.02,
+4.02,
+4.02
+],
+"aws0150_in": 4.02
+},
+{
+"mukey": "464323",
+"musym": "Gp",
+"muname": "Grangeville soils, channeled",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Grangeville",
+"comppct": 85,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 3.97,
+"ksat_min_inhr": 3.968,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.52,
+3.2,
+4.88,
+6.56,
+8.22,
+8.22
+],
+"aws0150_in": 8.11
+},
+{
+"mukey": "464329",
+"musym": "Ha",
+"muname": "Hanford coarse sandy loam",
+"hydgrpdcd": "A",
+"drclassdcd": "Well drained",
+"compname": "Hanford",
+"comppct": 85,
+"texture": "Coarse sandy loam",
+"ksat_surf_inhr": 3.97,
+"ksat_min_inhr": 3.968,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.56,
+3.12,
+4.68,
+6.24,
+7.8,
+9.36
+],
+"aws0150_in": 7.68
+},
+{
+"mukey": "464330",
+"musym": "Hb",
+"muname": "Hanford coarse sandy loam, hard substratum",
+"hydgrpdcd": "B",
+"drclassdcd": "Well drained",
+"compname": "Hanford",
+"comppct": 85,
+"texture": "Coarse sandy loam",
+"ksat_surf_inhr": 3.97,
+"ksat_min_inhr": 0.071,
+"restrict_in": 36.0,
+"restrictions": [
+{
+"kind": "Duripan",
+"hard": "Indurated",
+"top_in": 36
+}
+],
+"aws_in": [
+1.56,
+3.12,
+4.66,
+4.66,
+4.66,
+4.66
+],
+"aws0150_in": 4.66
+},
+{
+"mukey": "464331",
+"musym": "Hc",
+"muname": "Hanford sandy loam",
+"hydgrpdcd": "A",
+"drclassdcd": "Well drained",
+"compname": "Hanford",
+"comppct": 85,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 3.97,
+"ksat_min_inhr": 3.968,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.56,
+3.12,
+4.68,
+6.24,
+7.8,
+9.36
+],
+"aws0150_in": 7.68
+},
+{
+"mukey": "464337",
+"musym": "Hk",
+"muname": "Hanford sandy loam, hard substratum",
+"hydgrpdcd": "B",
+"drclassdcd": "Well drained",
+"compname": "Hanford",
+"comppct": 85,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 3.97,
+"ksat_min_inhr": 0.071,
+"restrict_in": 36.0,
+"restrictions": [
+{
+"kind": "Duripan",
+"hard": "Indurated",
+"top_in": 36
+}
+],
+"aws_in": [
+1.56,
+3.12,
+4.66,
+4.66,
+4.66,
+4.66
+],
+"aws0150_in": 4.66
+},
+{
+"mukey": "464344",
+"musym": "Hsa",
+"muname": "Hesperia coarse sandy loam, very deep",
+"hydgrpdcd": "B",
+"drclassdcd": "Well drained",
+"compname": "Hesperia",
+"comppct": 85,
+"texture": "Coarse sandy loam",
+"ksat_surf_inhr": 0.78,
+"ksat_min_inhr": 0.779,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.2,
+2.4,
+3.6,
+4.8,
+5.98,
+5.98
+],
+"aws0150_in": 5.91
+},
+{
+"mukey": "464345",
+"musym": "Hsc",
+"muname": "Hesperia coarse sandy loam, very deep, saline-sodic",
+"hydgrpdcd": "B",
+"drclassdcd": "Well drained",
+"compname": "Hesperia",
+"comppct": 85,
+"texture": "Coarse sandy loam",
+"ksat_surf_inhr": 0.78,
+"ksat_min_inhr": 0.779,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.17,
+2.01,
+2.85,
+3.69,
+4.52,
+4.52
+],
+"aws0150_in": 4.46
+},
+{
+"mukey": "464346",
+"musym": "Hsd",
+"muname": "Hesperia sandy loam, very deep",
+"hydgrpdcd": "B",
+"drclassdcd": "Well drained",
+"compname": "Hesperia",
+"comppct": 90,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 0.78,
+"ksat_min_inhr": 0.779,
+"restrict_in": 60.0,
+"restrictions": [
+{
+"kind": "Densic material",
+"hard": "noncoherent",
+"top_in": 60
+}
+],
+"aws_in": [
+1.2,
+2.4,
+3.6,
+4.8,
+6.01,
+7.93
+],
+"aws0150_in": 5.91
+},
+{
+"mukey": "464347",
+"musym": "Hse",
+"muname": "Hesperia sandy loam, very deep, saline-sodic",
+"hydgrpdcd": "B",
+"drclassdcd": "Well drained",
+"compname": "Hesperia",
+"comppct": 75,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 0.78,
+"ksat_min_inhr": 0.779,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.17,
+2.01,
+2.85,
+3.69,
+4.53,
+5.37
+],
+"aws0150_in": 4.1
+},
+{
+"mukey": "464348",
+"musym": "Hsm",
+"muname": "Hesperia sandy loam, deep",
+"hydgrpdcd": "B",
+"drclassdcd": "Well drained",
+"compname": "Hesperia",
+"comppct": 85,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 0.78,
+"ksat_min_inhr": 0.078,
+"restrict_in": 43.0,
+"restrictions": [
+{
+"kind": "Densic material",
+"hard": "noncoherent",
+"top_in": 43
+}
+],
+"aws_in": [
+1.2,
+2.4,
+3.6,
+5.11,
+7.03,
+8.95
+],
+"aws0150_in": 6.87
+},
+{
+"mukey": "464349",
+"musym": "Hsn",
+"muname": "Hesperia sandy loam, deep, saline-sodic",
+"hydgrpdcd": "B",
+"drclassdcd": "Well drained",
+"compname": "Hesperia",
+"comppct": 85,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 0.78,
+"ksat_min_inhr": 0.078,
+"restrict_in": 43.0,
+"restrictions": [
+{
+"kind": "Densic material",
+"hard": "noncoherent",
+"top_in": 43
+}
+],
+"aws_in": [
+0.84,
+1.68,
+2.52,
+3.0,
+3.0,
+3.0
+],
+"aws0150_in": 3.0
+},
+{
+"mukey": "464350",
+"musym": "Hso",
+"muname": "Hesperia sandy loam, shallow",
+"hydgrpdcd": "C",
+"drclassdcd": "Well drained",
+"compname": "Hesperia",
+"comppct": 85,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 0.78,
+"ksat_min_inhr": 0.078,
+"restrict_in": 18.0,
+"restrictions": [
+{
+"kind": "Densic material",
+"hard": "noncoherent",
+"top_in": 18
+}
+],
+"aws_in": [
+1.2,
+2.75,
+4.67,
+6.59,
+8.51,
+10.43
+],
+"aws0150_in": 8.36
+},
+{
+"mukey": "464351",
+"musym": "Hsp",
+"muname": "Hesperia sandy loam, shallow, saline-sodic",
+"hydgrpdcd": "C",
+"drclassdcd": "Well drained",
+"compname": "Hesperia",
+"comppct": 85,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 0.78,
+"ksat_min_inhr": 0.078,
+"restrict_in": 17.0,
+"restrictions": [
+{
+"kind": "Densic material",
+"hard": "noncoherent",
+"top_in": 17
+}
+],
+"aws_in": [
+0.84,
+1.97,
+3.41,
+4.85,
+6.29,
+7.73
+],
+"aws0150_in": 6.18
+},
+{
+"mukey": "464352",
+"musym": "Hsr",
+"muname": "Hesperia fine sandy loam, very deep",
+"hydgrpdcd": "B",
+"drclassdcd": "Well drained",
+"compname": "Hesperia",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 0.78,
+"ksat_min_inhr": 0.779,
+"restrict_in": 60.0,
+"restrictions": [
+{
+"kind": "Densic material",
+"hard": "noncoherent",
+"top_in": 60
+}
+],
+"aws_in": [
+1.56,
+3.12,
+4.68,
+6.24,
+7.8,
+7.83
+],
+"aws0150_in": 7.68
+},
+{
+"mukey": "464353",
+"musym": "Hss",
+"muname": "Hesperia fine sandy loam, very deep, saline-sodic",
+"hydgrpdcd": "B",
+"drclassdcd": "Well drained",
+"compname": "Hesperia",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 0.78,
+"ksat_min_inhr": 0.779,
+"restrict_in": 60.0,
+"restrictions": [
+{
+"kind": "Densic material",
+"hard": "noncoherent",
+"top_in": 60
+}
+],
+"aws_in": [
+1.32,
+2.64,
+3.96,
+5.28,
+6.6,
+6.63
+],
+"aws0150_in": 6.5
+},
+{
+"mukey": "464354",
+"musym": "Hst",
+"muname": "Hesperia fine sandy loam, deep",
+"hydgrpdcd": "B",
+"drclassdcd": "Well drained",
+"compname": "Hesperia",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 0.78,
+"ksat_min_inhr": 0.078,
+"restrict_in": 43.0,
+"restrictions": [
+{
+"kind": "Densic material",
+"hard": "noncoherent",
+"top_in": 43
+}
+],
+"aws_in": [
+1.41,
+2.97,
+4.53,
+5.43,
+5.43,
+5.43
+],
+"aws0150_in": 5.43
+},
+{
+"mukey": "464355",
+"musym": "Hsy",
+"muname": "Hesperia fine sandy loam, deep, saline-sodic",
+"hydgrpdcd": "B",
+"drclassdcd": "Well drained",
+"compname": "Hesperia",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 0.78,
+"ksat_min_inhr": 0.078,
+"restrict_in": 43.0,
+"restrictions": [
+{
+"kind": "Densic material",
+"hard": "noncoherent",
+"top_in": 43
+}
+],
+"aws_in": [
+1.32,
+2.64,
+3.96,
+4.72,
+4.72,
+4.72
+],
+"aws0150_in": 4.72
+},
+{
+"mukey": "464379",
+"musym": "Mf",
+"muname": "Merced clay loam",
+"hydgrpdcd": "C",
+"drclassdcd": "Very poorly drained",
+"compname": "Merced",
+"comppct": 85,
+"texture": "Clay loam",
+"ksat_surf_inhr": 0.13,
+"ksat_min_inhr": 0.129,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+2.15,
+3.95,
+5.75,
+7.55,
+9.35,
+10.87
+],
+"aws0150_in": 9.21
+},
+{
+"mukey": "464399",
+"musym": "Pc",
+"muname": "Pachappa loam, saline alkali",
+"hydgrpdcd": "B",
+"drclassdcd": "Well drained",
+"compname": "Pachappa",
+"comppct": 85,
+"texture": "Loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 1.275,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.36,
+2.7,
+3.9,
+5.1,
+6.28,
+6.28
+],
+"aws0150_in": 6.2
+},
+{
+"mukey": "464400",
+"musym": "Pd",
+"muname": "Pachappa loam, moderately deep",
+"hydgrpdcd": "B",
+"drclassdcd": "Well drained",
+"compname": "Pachappa",
+"comppct": 85,
+"texture": "Loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 1.275,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.8,
+3.57,
+5.13,
+6.87,
+8.76,
+8.76
+],
+"aws0150_in": 8.63
+},
+{
+"mukey": "464401",
+"musym": "Pe",
+"muname": "Pachappa loam, moderately deep, saline-alkali",
+"hydgrpdcd": "B",
+"drclassdcd": "Well drained",
+"compname": "Pachappa",
+"comppct": 85,
+"texture": "Loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 1.275,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.8,
+3.57,
+5.13,
+6.87,
+8.76,
+8.76
+],
+"aws0150_in": 8.63
+},
+{
+"mukey": "464402",
+"musym": "PfB",
+"muname": "Piper sandy loam, 0 to 9 percent slopes",
+"hydgrpdcd": "B",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Piper",
+"comppct": 85,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 1.275,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.04,
+1.88,
+2.72,
+3.56,
+4.4,
+4.96
+],
+"aws0150_in": 4.33
+},
+{
+"mukey": "464403",
+"musym": "PgB",
+"muname": "Piper fine sandy loam, 0 to 9 percent slopes",
+"hydgrpdcd": "B",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Piper",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 1.275,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.04,
+1.88,
+2.72,
+3.56,
+4.4,
+4.96
+],
+"aws0150_in": 4.33
+},
+{
+"mukey": "464404",
+"musym": "PhB",
+"muname": "Piper-Rossi complex, 0 to 9 percent slopes",
+"hydgrpdcd": "B",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Piper",
+"comppct": 46,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 1.275,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.04,
+1.88,
+2.72,
+3.56,
+4.4,
+4.96
+],
+"aws0150_in": 5.15
+},
+{
+"mukey": "464405",
+"musym": "Pk",
+"muname": "Pits",
+"hydgrpdcd": null,
+"drclassdcd": null,
+"compname": "Pits",
+"comppct": 95,
+"texture": "Variable",
+"ksat_surf_inhr": null,
+"ksat_min_inhr": null,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"aws0150_in": 0.0
+},
+{
+"mukey": "464406",
+"musym": "Pl",
+"muname": "Playas",
+"hydgrpdcd": null,
+"drclassdcd": null,
+"compname": "Playas",
+"comppct": 95,
+"texture": null,
+"ksat_surf_inhr": null,
+"ksat_min_inhr": null,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"aws0150_in": null
+},
+{
+"mukey": "464415",
+"musym": "Pr",
+"muname": "Pond sandy loam",
+"hydgrpdcd": "C",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Pond",
+"comppct": 85,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.383,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.2,
+2.45,
+3.29,
+4.13,
+4.96,
+4.96
+],
+"aws0150_in": 4.9
+},
+{
+"mukey": "464416",
+"musym": "Ps",
+"muname": "Pond sandy loam, moderately deep",
+"hydgrpdcd": "D",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Pond",
+"comppct": 85,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.03,
+"restrict_in": 35.0,
+"restrictions": [
+{
+"kind": "Abrupt textural change",
+"hard": "noncoherent",
+"top_in": 35
+}
+],
+"aws_in": [
+1.2,
+2.64,
+4.04,
+4.88,
+5.7,
+5.7
+],
+"aws0150_in": 5.65
+},
+{
+"mukey": "464417",
+"musym": "Pt",
+"muname": "Pond fine sandy loam",
+"hydgrpdcd": "C",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Pond",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.129,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.2,
+2.29,
+3.13,
+3.97,
+4.8,
+4.8
+],
+"aws0150_in": 4.74
+},
+{
+"mukey": "464418",
+"musym": "Pu",
+"muname": "Pond fine sandy loam, moderately deep",
+"hydgrpdcd": "D",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Pond",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.03,
+"restrict_in": 35.0,
+"restrictions": [
+{
+"kind": "Abrupt textural change",
+"hard": "noncoherent",
+"top_in": 35
+}
+],
+"aws_in": [
+1.2,
+2.29,
+3.13,
+3.97,
+4.8,
+4.8
+],
+"aws0150_in": 4.74
+},
+{
+"mukey": "464419",
+"musym": "Pv",
+"muname": "Pond loam",
+"hydgrpdcd": "C",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Pond",
+"comppct": 85,
+"texture": "Loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.129,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.36,
+2.45,
+3.29,
+4.13,
+4.96,
+4.96
+],
+"aws0150_in": 4.9
+},
+{
+"mukey": "464420",
+"musym": "Pw",
+"muname": "Pond loam, moderately deep",
+"hydgrpdcd": "D",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Pond",
+"comppct": 85,
+"texture": "Loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.03,
+"restrict_in": 35.0,
+"restrictions": [
+{
+"kind": "Abrupt textural change",
+"hard": "noncoherent",
+"top_in": 35
+}
+],
+"aws_in": [
+1.36,
+2.45,
+3.29,
+4.13,
+4.96,
+4.96
+],
+"aws0150_in": 4.9
+},
+{
+"mukey": "464435",
+"musym": "Rh",
+"muname": "Riverwash",
+"hydgrpdcd": null,
+"drclassdcd": "Excessively drained",
+"compname": "Riverwash",
+"comppct": 85,
+"texture": "Coarse sand",
+"ksat_surf_inhr": 13.04,
+"ksat_min_inhr": 13.036,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+0.54,
+1.14,
+1.74,
+2.34,
+2.93,
+2.93
+],
+"aws0150_in": 2.89
+},
+{
+"mukey": "464438",
+"musym": "Ro",
+"muname": "Rossi fine sandy loam",
+"hydgrpdcd": "C",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Rossi",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.129,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.09,
+2.53,
+3.97,
+5.41,
+6.57,
+6.97
+],
+"aws0150_in": 6.5
+},
+{
+"mukey": "464440",
+"musym": "Sa",
+"muname": "Sandy alluvial land",
+"hydgrpdcd": null,
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Sandy alluvial land",
+"comppct": 95,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 3.97,
+"ksat_min_inhr": 1.275,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.32,
+2.64,
+3.96,
+5.4,
+6.94,
+6.94
+],
+"aws0150_in": 6.83
+},
+{
+"mukey": "464465",
+"musym": "Ta",
+"muname": "Temple loam",
+"hydgrpdcd": "C",
+"drclassdcd": "Poorly drained",
+"compname": "Temple",
+"comppct": 85,
+"texture": "Loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.383,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.94,
+4.1,
+6.11,
+7.91,
+9.71,
+10.93
+],
+"aws0150_in": 9.57
+},
+{
+"mukey": "464487",
+"musym": "Tr",
+"muname": "Traver sandy loam",
+"hydgrpdcd": "C",
+"drclassdcd": "Well drained",
+"compname": "Traver",
+"comppct": 85,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.129,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.12,
+2.41,
+3.37,
+4.33,
+5.28,
+5.28
+],
+"aws0150_in": 5.21
+},
+{
+"mukey": "464488",
+"musym": "Ts",
+"muname": "Traver sandy loam, moderately deep",
+"hydgrpdcd": "C",
+"drclassdcd": "Well drained",
+"compname": "Traver",
+"comppct": 85,
+"texture": "Sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.129,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.12,
+2.41,
+3.37,
+4.69,
+6.0,
+6.0
+],
+"aws0150_in": 5.91
+},
+{
+"mukey": "464489",
+"musym": "Tt",
+"muname": "Traver fine sandy loam",
+"hydgrpdcd": "C",
+"drclassdcd": "Well drained",
+"compname": "Traver",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.129,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.12,
+2.41,
+3.37,
+4.33,
+5.28,
+5.28
+],
+"aws0150_in": 5.21
+},
+{
+"mukey": "464490",
+"musym": "Tu",
+"muname": "Traver fine sandy loam, moderately deep",
+"hydgrpdcd": "C",
+"drclassdcd": "Well drained",
+"compname": "Traver",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.129,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.12,
+2.41,
+3.37,
+4.69,
+6.0,
+6.0
+],
+"aws0150_in": 5.91
+},
+{
+"mukey": "464504",
+"musym": "TzaA",
+"muname": "Tujunga sand, 0 to 3 percent slopes",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat excessively drained",
+"compname": "Tujunga",
+"comppct": 85,
+"texture": "Sand",
+"ksat_surf_inhr": 13.04,
+"ksat_min_inhr": 13.036,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+0.84,
+1.68,
+2.52,
+3.36,
+4.19,
+4.19
+],
+"aws0150_in": 4.13
+},
+{
+"mukey": "464505",
+"musym": "TzbA",
+"muname": "Tujunga loamy sand, 0 to 3 percent slopes",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat excessively drained",
+"compname": "Tujunga",
+"comppct": 85,
+"texture": "Loamy sand",
+"ksat_surf_inhr": 13.04,
+"ksat_min_inhr": 13.036,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+0.84,
+1.68,
+2.52,
+3.36,
+4.19,
+4.19
+],
+"aws0150_in": 4.13
+},
+{
+"mukey": "464509",
+"musym": "TzeB",
+"muname": "Tujunga soils, channeled, 0 to 9 percent slopes",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat excessively drained",
+"compname": "Tujunga",
+"comppct": 85,
+"texture": "Gravelly sand",
+"ksat_surf_inhr": 13.04,
+"ksat_min_inhr": 13.036,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+0.72,
+1.44,
+2.16,
+2.88,
+3.59,
+3.59
+],
+"aws0150_in": 3.54
+},
+{
+"mukey": "464532",
+"musym": "W",
+"muname": "Water",
+"hydgrpdcd": "D",
+"drclassdcd": null,
+"compname": "Water",
+"comppct": 100,
+"texture": null,
+"ksat_surf_inhr": null,
+"ksat_min_inhr": null,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"aws0150_in": null
+},
+{
+"mukey": "464533",
+"musym": "Wa",
+"muname": "Waukena fine sandy loam",
+"hydgrpdcd": "C",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Waukena",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.129,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.32,
+2.56,
+3.52,
+4.48,
+5.44,
+5.52
+],
+"aws0150_in": 5.36
+},
+{
+"mukey": "464534",
+"musym": "We",
+"muname": "Waukena loam",
+"hydgrpdcd": "C",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Waukena",
+"comppct": 85,
+"texture": "Loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 0.129,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.36,
+2.6,
+3.56,
+4.52,
+5.48,
+5.56
+],
+"aws0150_in": 5.4
+},
+{
+"mukey": "464540",
+"musym": "Ws",
+"muname": "Wunjey fine sandy loam",
+"hydgrpdcd": "B",
+"drclassdcd": "Moderately well drained",
+"compname": "Wunjey",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 1.275,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.21,
+2.53,
+3.85,
+5.17,
+6.49,
+7.17
+],
+"aws0150_in": 6.39
+},
+{
+"mukey": "464541",
+"musym": "Wu",
+"muname": "Wunjey silt loam",
+"hydgrpdcd": "B",
+"drclassdcd": "Moderately well drained",
+"compname": "Wunjey",
+"comppct": 85,
+"texture": "Silt loam",
+"ksat_surf_inhr": 1.28,
+"ksat_min_inhr": 1.275,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.43,
+2.75,
+4.07,
+5.39,
+6.71,
+7.39
+],
+"aws0150_in": 6.61
+},
+{
+"mukey": "2766110",
+"musym": "DeA",
+"muname": "Delhi sand, 0 to 3 percent slopes",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat excessively drained",
+"compname": "Delhi",
+"comppct": 85,
+"texture": "Sand",
+"ksat_surf_inhr": 7.79,
+"ksat_min_inhr": 7.794,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.28,
+2.48,
+3.68,
+4.88,
+6.06,
+6.06
+],
+"aws0150_in": 5.96
+},
+{
+"mukey": "2766116",
+"musym": "DhA",
+"muname": "Delhi loamy sand, 0 to 3 percent slopes, MLRA 17",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat excessively drained",
+"compname": "Delhi",
+"comppct": 85,
+"texture": "Loamy sand",
+"ksat_surf_inhr": 13.04,
+"ksat_min_inhr": 13.036,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+0.84,
+1.68,
+2.52,
+3.36,
+4.19,
+4.19
+],
+"aws0150_in": 4.13
+},
+{
+"mukey": "3295859",
+"musym": "GaA",
+"muname": "Grangeville fine sandy loam, 0 to 1 percent slopes",
+"hydgrpdcd": "B/D",
+"drclassdcd": "Somewhat poorly drained",
+"compname": "Grangeville",
+"comppct": 90,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 7.79,
+"ksat_min_inhr": 0.779,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.08,
+2.16,
+3.24,
+4.32,
+5.39,
+5.39
+],
+"aws0150_in": 5.2
+},
+{
+"mukey": "3295861",
+"musym": "GsA",
+"muname": "Greenfield fine sandy loam, 0 to 3 percent slopes",
+"hydgrpdcd": "B",
+"drclassdcd": "Well drained",
+"compname": "Greenfield",
+"comppct": 85,
+"texture": "Fine sandy loam",
+"ksat_surf_inhr": 0.78,
+"ksat_min_inhr": 0.779,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.08,
+2.15,
+3.11,
+4.07,
+5.38,
+6.82
+],
+"aws0150_in": 5.2
+},
+{
+"mukey": "3295868",
+"musym": "TnA",
+"muname": "Traver loam, moderately saline-sodic, 0 to 1 percent slopes",
+"hydgrpdcd": "B",
+"drclassdcd": "Moderately well drained",
+"compname": "Traver",
+"comppct": 85,
+"texture": "Loam",
+"ksat_surf_inhr": 0.78,
+"ksat_min_inhr": 0.779,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+0.3,
+0.54,
+1.26,
+1.98,
+2.7,
+2.95
+],
+"aws0150_in": 2.67
+},
+{
+"mukey": "3295869",
+"musym": "TwA",
+"muname": "Tujunga loamy sand, 0 to 3 percent slopes",
+"hydgrpdcd": "A",
+"drclassdcd": "Somewhat excessively drained",
+"compname": "Tujunga",
+"comppct": 85,
+"texture": "Loamy sand",
+"ksat_surf_inhr": 7.79,
+"ksat_min_inhr": 7.794,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.55,
+2.99,
+3.83,
+4.67,
+5.5,
+5.5
+],
+"aws0150_in": 5.52
+},
+{
+"mukey": "3295871",
+"musym": "Rh",
+"muname": "Riverwash",
+"hydgrpdcd": null,
+"drclassdcd": "Excessively drained",
+"compname": "Riverwash",
+"comppct": 100,
+"texture": "Sand",
+"ksat_surf_inhr": 7.79,
+"ksat_min_inhr": 7.794,
+"restrict_in": null,
+"restrictions": [],
+"aws_in": [
+1.08,
+2.16,
+3.24,
+4.32,
+5.39,
+5.39
+],
+"aws0150_in": 5.31
+}
+]
+}

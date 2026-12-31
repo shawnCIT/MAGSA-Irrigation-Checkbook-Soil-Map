@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAGSA Irrigation Checkbook – Soil Map</title>
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="title">
+    <h1>MAGSA Irrigation Checkbook</h1>
+    <span>Soil map: how much water your soil holds</span>
+  </div>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Field ID" aria-label="Find a field by ID">
+    <button id="aboutBtn" class="ghost">About the data</button>
+  </div>
+</header>
+
+<main>
+  <div id="map" role="application" aria-label="Map of fields and soils"></div>
+
+  <div id="layers" class="card">
+    <strong>Layers</strong>
+    <label><input type="checkbox" id="lyrFields" checked> Crop fields</label>
+    <label><input type="checkbox" id="lyrSoils" checked> Soil map units</label>
+    <label><input type="checkbox" id="lyrLabels" checked> Roads and places</label>
+    <div id="legend"></div>
+  </div>
+
+  <aside id="panel" aria-live="polite">
+    <div id="panelEmpty">
+      <h2>Click a field</h2>
+      <p>See the soils in the field, how much water each soil holds in the crop's root zone, layers that stop roots
+        (hardpan, compacted layer), and which soil texture to choose in your Irrigation Checkbook.</p>
+      <p class="muted">Your changes (crop, ripped) are saved only in this browser.</p>
+    </div>
+    <div id="panelBody" hidden></div>
+  </aside>
+</main>
+
+<dialog id="about">
+  <h2>About the data</h2>
+  <div id="aboutText"></div>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<script src="lib/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

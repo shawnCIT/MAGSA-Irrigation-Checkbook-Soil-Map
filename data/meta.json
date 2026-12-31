@@ -1,0 +1,20 @@
+{
+ "crop_year": "2024 (provisional)",
+ "built": "2026-12-11",
+ "bounds": [
+  [
+   -120.2967,
+   36.5175
+  ],
+  [
+   -119.8628,
+   36.8039
+  ]
+ ],
+ "fields": 2227,
+ "crop_table": {
+  "version": "1.4.0",
+  "date": "2026-12-30",
+  "source": "https://github.com/shawnCIT/crop-data"
+ }
+}
