@@ -9,8 +9,7 @@ A static web map for the **MAGSA Irrigation Checkbook** project (McMullin Area G
   depth, stopped by a hardpan or compacted layer unless the field was ripped), the **water held** in that root zone,
   and the amount the crop can use before irrigating (MAD). The main soil (50% or more of the field) is marked ★.
 - **Soil layers** (link under each soil): layer-by-layer table from the soil survey (depth, texture, available water
-  in/ft, sand/silt/clay, organic matter, bulk density, Ksat, EC, SAR, pH, CaCO3, gypsum, CEC), with layers marked
-  saline (EC 4 dS/m or more) or sodic (SAR 13 or more), and a CSV download of every layer of every soil in the field
+  in/ft, sand/silt/clay, organic matter, bulk density, Ksat, EC, SAR, pH, CaCO3, gypsum, CEC), and a CSV download of every layer of every soil in the field
   (also water content at 1/10, 1/3 and 15 bar and at saturation, and rock fragments).
 - **Restrictive layers**: hardpan, compacted layer, claypan or layered soil, with the USDA kind.
 - **Fields with different soils**: a note when a soil holds much less water than the main soil, with the choices for

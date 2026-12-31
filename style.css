@@ -97,8 +97,8 @@ table.lyr { width: 100%; border-collapse: collapse; margin-top: 4px; }
 table.lyr th, table.lyr td { font-size: 11px; padding: 2px 3px; text-align: right; border-bottom: 1px solid #eef1ef; font-weight: 400; }
 table.lyr th { color: var(--muted); vertical-align: bottom; line-height: 1.2; }
 table.lyr th:first-child, table.lyr td:first-child, table.lyr .tx { text-align: left; }
-table.lyr td.hi, span.hi { color: #b3261e; font-weight: 600; }
 a.lyr { white-space: nowrap; }
 button.dl { font-size: 13px; }
 table.soils > tbody > tr.layers > td { text-align: left; }
 table.lyr td.dash { text-align: center; }
+.lyrnote { font-size: 12px; background: #fff7e0; border-left: 3px solid #d9a400; padding: 5px 8px; margin: 6px 0 2px; }

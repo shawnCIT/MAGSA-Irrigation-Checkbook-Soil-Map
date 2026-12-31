@@ -288,26 +288,23 @@ function legend() {
 // ---------- panel ----------
 // ---------- soil layers (USDA soil survey horizons, data/soil_layers.json) ----------
 S.openLayers = new Set();
-const SALINE_EC = 4, SODIC_SAR = 13;   // USDA soil survey definitions (dS/m; SAR)
 const hasLayers = (g) => g.units.some((x) => (S.layers.get(String(x.u.mukey)) || {}).layers?.length);
 const v = (x, nd) => (x == null ? "–" : nd == null ? String(x) : Number(x).toFixed(nd));
 function layersHtml(g) {
-  let salt = false, sod = false;
   const parts = g.units.map((x) => {
     const L = (S.layers.get(String(x.u.mukey)) || {}).layers || [];
     if (!L.length) return "";
     const depth = (l) => `${v(l.top_in, 0)}–${v(l.bot_in, 0)}`;
     const water = L.map((l) => `<tr><td>${depth(l)}</td><td class="tx">${esc((l.texture || "").toLowerCase())}</td><td>${v(l.aw_in_ft, 2)}</td><td>${v(l.sand, 0)}/${v(l.silt, 0)}/${v(l.clay, 0)}</td><td>${v(l.om, 2)}</td><td>${v(l.bd, 2)}</td><td>${v(l.ksat_in_hr, 2)}</td></tr>`).join("");
     const chem = L.map((l) => {
-      const s1 = l.ec != null && l.ec >= SALINE_EC, s2 = l.sar != null && l.sar >= SODIC_SAR; salt ||= s1; sod ||= s2;
-      return `<tr><td>${depth(l)}</td><td class="${s1 ? "hi" : ""}">${v(l.ec, 1)}</td><td class="${s2 ? "hi" : ""}">${v(l.sar, 0)}</td><td>${v(l.ph, 1)}</td><td>${v(l.caco3, 0)}</td><td>${v(l.gypsum, 0)}</td><td>${v(l.cec, 1)}</td></tr>`;
+      return `<tr><td>${depth(l)}</td><td>${v(l.ec, 1)}</td><td>${v(l.sar, 0)}</td><td>${v(l.ph, 1)}</td><td>${v(l.caco3, 0)}</td><td>${v(l.gypsum, 0)}</td><td>${v(l.cec, 1)}</td></tr>`;
     }).join("");
     return `<div class="lyrunit"><b>${esc(x.u.musym)}</b> ${esc(x.u.muname || "")} <span class="muted">(${Math.round(x.pct)}% of the field)</span>
       <table class="lyr"><tr><th>Depth (in)</th><th class="tx">Texture</th><th>Avail. water (in/ft)</th><th>Sand/silt/clay (%)</th><th>Organic matter (%)</th><th>Bulk density (g/cm³)</th><th>Ksat (in/hr)</th></tr>${water}</table>
       <table class="lyr"><tr><th>Depth (in)</th><th>EC (dS/m)</th><th>SAR</th><th>pH</th><th>CaCO₃ (%)</th><th>Gypsum (%)</th><th>CEC (meq/100 g)</th></tr>${chem}</table></div>`;
   }).join("");
-  const flags = [salt ? `<span class="hi">saline</span> (EC ${SALINE_EC} dS/m or more)` : "", sod ? `<span class="hi">sodic</span> (SAR ${SODIC_SAR} or more)` : ""].filter(Boolean);
-  return parts + `<p class="muted small">${flags.length ? `Layers marked ${flags.join(" and ")}, by USDA soil survey definitions. ` : ""}Typical values from the USDA soil survey for the main soil of each map unit, not a test of your field. For your own field, take soil samples. Water contents at 1/10, 1/3 and 15 bar and at saturation, and rock fragments, are in the CSV download.</p>`;
+  return parts + `<p class="lyrnote"><b>These are typical values from the USDA soil survey, not a test of your field. Soil could change over time. To know your own field, take soil samples and have them tested.</b></p>
+    <p class="muted small">Values for the main soil of each map unit. Water contents at 1/10, 1/3 and 15 bar and at saturation, and rock fragments, are in the CSV download.</p>`;
 }
 function downloadCsv(f) {
   const s = soilSummary(f); if (!s) return;
@@ -321,7 +318,7 @@ function downloadCsv(f) {
   const lines = [cols.map((c) => q(c[1])).join(",")];
   for (const g of s.groups) for (const x of g.units) for (const l of (S.layers.get(String(x.u.mukey)) || {}).layers || [])
     lines.push(cols.map(([k]) => q(k === "series" ? g.series : k === "musym" ? x.u.musym : k === "muname" ? x.u.muname : k === "pct" ? Math.round(x.pct) : l[k])).join(","));
-  lines.push("", q("Typical values from the USDA-NRCS soil survey (SSURGO, Soil Data Access) for the main soil of each map unit; not a test of this field."));
+  lines.push("", q("These are typical values from the USDA soil survey (SSURGO, Soil Data Access) for the main soil of each map unit, not a test of your field. Soil could change over time. To know your own field, take soil samples and have them tested."));
   const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
   a.download = VIDEO ? "soil_data_field.csv" : `soil_data_field_${f.properties.fid}.csv`; a.click(); URL.revokeObjectURL(a.href);
