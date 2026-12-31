@@ -341,7 +341,7 @@ function render() {
     const layerText = (g) => g.restr.length ? g.restr.map((r) => `${esc(r.label)} at ${r.top_in} in (USDA: ${esc(r.usda)})${r.roots ? (pr.ripped && r.rip ? ", ignored: ripped" : "") : ", slows water, does not limit roots"}`).join("; ") : "no restrictive layer";
     const shown = soil.groups.slice(0, 6);
     const head = crop
-      ? `<tr><th>Soil</th><th>Field</th><th>Root zone</th><th>Water held</th><th>Use (MAD)</th></tr>`
+      ? `<tr><th>Soil</th><th>Field</th><th>Root zone</th><th>Water held</th><th>MAD (in)</th></tr>`
       : `<tr><th>Soil</th><th>Field</th><th>Available water to 5 ft</th></tr>`;
     const ncol = crop ? 5 : 3;
     const body = shown.map((g, i) => {
@@ -374,7 +374,7 @@ function render() {
       <table class="soils">${head}${body}</table>
       ${soil.groups.length > 6 ? `<p class="muted">+ ${soil.groups.length - 6} more soils</p>` : ""}
       ${domNote}${zoneNote}${ripHtml}${cbHtml}
-      ${crop ? `<p class="muted small">Root zone: the crop's managed root depth for irrigation from the crop table (${fmt(cropRd / 12, 1)} ft for ${esc(crop.crop)}), stopped by a hardpan or compacted layer unless the field was ripped. Use (MAD): the water the crop can use before you irrigate (${Math.round(mad * 100)}%).</p>` : ""}
+      ${crop ? `<p class="muted small">Root zone: the crop's managed root depth for irrigation from the crop table (${fmt(cropRd / 12, 1)} ft for ${esc(crop.crop)}), stopped by a hardpan or compacted layer unless the field was ripped. MAD (in): the water the crop can use before you irrigate, in inches (${Math.round(mad * 100)}% of the water held).</p>` : ""}
       ${S.layers.size ? `<p><button class="ghost dl" id="dlBtn">Download soil data for this field (CSV)</button></p>` : ""}
       <p class="muted small">Ksat is the soil survey’s estimate for the surface layer: a rough guide to how fast water enters. Actual intake on your farm can be quite different (tillage, compaction, crusting, water quality).</p>`;
   }
