@@ -330,7 +330,7 @@ function render() {
   const cropName = pr.crop || p.kc_crop || "";
   const crop = S.kcByName.get(cropName) || null;
   const soil = soilSummary(f);
-  const cropRd = crop ? Number(crop.root_max_in) : null;             // root zone at full root depth, as in the checkbook
+  const cropRd = crop ? Number(crop.root_max_in) : null;             // managed root depth for irrigation, as in the checkbook
   const mad = crop ? (crop.mad ?? crop.p) : null;
   let soilRows = [];
   if (soil && crop) soilRows = soil.groups.map((g) => ({ g, ...groupWater(g, cropRd, !!pr.ripped) }));
@@ -374,7 +374,7 @@ function render() {
       <table class="soils">${head}${body}</table>
       ${soil.groups.length > 6 ? `<p class="muted">+ ${soil.groups.length - 6} more soils</p>` : ""}
       ${domNote}${zoneNote}${ripHtml}${cbHtml}
-      ${crop ? `<p class="muted small">Root zone: the crop's full root depth from the crop table (${fmt(cropRd / 12, 1)} ft for ${esc(crop.crop)}), stopped by a hardpan or compacted layer unless the field was ripped. Use (MAD): the water the crop can use before you irrigate (${Math.round(mad * 100)}%).</p>` : ""}
+      ${crop ? `<p class="muted small">Root zone: the crop's managed root depth for irrigation from the crop table (${fmt(cropRd / 12, 1)} ft for ${esc(crop.crop)}), stopped by a hardpan or compacted layer unless the field was ripped. Use (MAD): the water the crop can use before you irrigate (${Math.round(mad * 100)}%).</p>` : ""}
       ${S.layers.size ? `<p><button class="ghost dl" id="dlBtn">Download soil data for this field (CSV)</button></p>` : ""}
       <p class="muted small">Ksat is the soil survey’s estimate for the surface layer: a rough guide to how fast water enters. Actual intake on your farm can be quite different (tillage, compaction, crusting, water quality).</p>`;
   }
@@ -393,7 +393,7 @@ function render() {
       <label class="row">Crop (sets the root depth)
         <select id="cropSel"><option value="" ${!crop ? "selected" : ""}>— choose a crop —</option>${opts}</select></label>
       ${!p.kc_crop && !pr.crop ? `<p class="warn">This DWR crop has no row in the crop table. Choose the closest crop to see the water held in its root zone.</p>` : ""}
-      ${crop ? `<p class="muted small">Full root depth ${fmt(cropRd / 12, 1)} ft · MAD ${Math.round(mad * 100)}%${p.kc_crops ? ` · double-cropped: ${esc(p.kc_crops.join(", then "))}` : ""}</p>` : ""}
+      ${crop ? `<p class="muted small">Managed root depth for irrigation ${fmt(cropRd / 12, 1)} ft · MAD ${Math.round(mad * 100)}%${p.kc_crops ? ` · double-cropped: ${esc(p.kc_crops.join(", then "))}` : ""}</p>` : ""}
     </section>
     <section><h3>Soils in this field</h3>${soilHtml}</section>`;
 
@@ -412,7 +412,7 @@ function about() {
     <p>This map is part of the <b>MAGSA Irrigation Checkbook</b> project. It shows how much water the soils in each field can hold for the crop, to help you set up your checkbook.</p>
     <p><b>Fields and crops:</b> DWR Statewide Crop Mapping ${esc(m.crop_year || "")} (Land IQ), clipped to the McMullin Area GSA boundary (DWR). Crops can change from year to year, so check the crop and change it if needed.</p>
     <p><b>Soils:</b> USDA-NRCS SSURGO via Soil Data Access. Each field lists the map units it overlaps. Available water, texture, surface Ksat and restrictive layers come from each map unit's main soil. Water below the deepest surveyed horizon (usually 5 ft) is not counted.</p>
-    <p><b>Water held in the root zone</b> = the soil survey's available water from the surface down to the root zone depth. The root zone is the crop's full root depth from the crop table (the same values as the Checkbook workbooks), stopped by a hardpan, compacted layer or bedrock unless you mark the field as ripped. Young orchards and annual crops early in the season have shallower roots.</p>
+    <p><b>Water held in the root zone</b> = the soil survey's available water from the surface down to the root zone depth. The root zone is the crop's managed root depth for irrigation from the crop table (the same values as the Checkbook workbooks), stopped by a hardpan, compacted layer or bedrock unless you mark the field as ripped. Young orchards and annual crops early in the season have shallower roots.</p>
     <p><b>Restrictive layers</b> (USDA: a nearly continuous layer that impedes water and air or restricts roots) are shown with the name farmers use and the USDA kind: hardpan (duripan and other cemented pans), compacted layer (densic material), claypan or layered soil (abrupt textural change, strongly contrasting stratification). Roots stop at hardpan, compacted layer or bedrock unless you mark the field as ripped; claypan and layered soil slow water but do not limit roots here.</p>
     <p><b>Several soils in a field:</b> each soil is listed with its own root zone, water held and MAD amount. Map units of the same soil series are combined when their root-limiting layers are within 12 in. The soil covering 50% or more of the field is the main soil (★). A note appears when a soil covering 10% or more of the field holds less than 75% of the main soil's water.</p>
     <p><b>Checkbook texture:</b> the soil survey texture without modifiers (fine, coarse, gravelly …), from the checkbook's soil table. Inches of water per foot differ a little between sources: they depend on sand, silt, clay, organic matter and soil structure.</p>

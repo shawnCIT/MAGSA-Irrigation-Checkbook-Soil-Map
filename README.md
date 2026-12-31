@@ -5,8 +5,8 @@ A static web map for the **MAGSA Irrigation Checkbook** project (McMullin Area G
 - **Crop** from DWR Statewide Crop Mapping 2024 (provisional, Land IQ), with a dropdown to change it. The crop sets the
   root depth (crop table from [shawnCIT/crop-data](https://github.com/shawnCIT/crop-data), the same values as the
   Checkbook workbooks).
-- **Soils in the field** from USDA-NRCS SSURGO: each soil's share of the field, the root zone (the crop's full root
-  depth, stopped by a hardpan or compacted layer unless the field was ripped), the **water held** in that root zone,
+- **Soils in the field** from USDA-NRCS SSURGO: each soil's share of the field, the root zone (the crop's managed root
+  depth for irrigation, stopped by a hardpan or compacted layer unless the field was ripped), the **water held** in that root zone,
   and the amount the crop can use before irrigating (MAD). The main soil (50% or more of the field) is marked ★.
 - **Soil layers** (link under each soil): layer-by-layer table from the soil survey (depth, texture, available water
   in/ft, sand/silt/clay, organic matter, bulk density, Ksat, EC, SAR, pH, CaCO3, gypsum, CEC), and a CSV download of every layer of every soil in the field
