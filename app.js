@@ -367,7 +367,7 @@ function render() {
     let zoneNote = "";
     if (crop && soilRows.length > 1 && soilRows[0].taw > 0) {
       const drier = soilRows.slice(1).filter((r) => r.g.pct >= ZONE_SHARE && r.taw < ZONE_TAW * soilRows[0].taw);
-      if (drier.length) zoneNote = `<p class="warn">Soils in this field hold different amounts of water: ${drier.map((r) => `${esc(r.g.series)} (${Math.round(r.g.pct)}% of the field) holds about ${Math.round((1 - r.taw / soilRows[0].taw) * 100)}% less`).join("; ")} than ${esc(dom.series)}, so it dries out sooner on the same schedule. Choices for one schedule: schedule for the main soil (the drier soil gets stressed between irrigations), schedule for the drier soil with more, smaller irrigations, or something in between checked with a soil moisture sensor in the drier soil. Separate irrigation zones by soil are the long-term fix.</p>`;
+      if (drier.length) zoneNote = `<p class="warn">Soils in this field hold different amounts of water: ${drier.map((r) => `${esc(r.g.series)} (${Math.round(r.g.pct)}% of the field) holds about ${Math.round((1 - r.taw / soilRows[0].taw) * 100)}% less`).join("; ")} than ${esc(dom.series)}, so it dries out sooner on the same schedule. <b>Choices for one schedule:</b> schedule for the main soil (the drier soil gets stressed between irrigations, and part of each irrigation drains below its roots, wasting water); schedule for the drier soil, with more frequent, smaller irrigations if your system can apply them; or something in between, checked with a soil moisture sensor in the drier soil. Separate irrigation zones by soil are the long-term fix.</p>`;
     }
     const ripHtml = soil.groups.some((g) => g.units.some((x) => x.restr.some((r) => r.roots && r.rip)))
       ? `<label class="check"><input type="checkbox" id="ripped" ${pr.ripped ? "checked" : ""}> Hardpan or compacted layer was ripped or deep-tilled (roots not limited by it)</label>` : "";
@@ -382,7 +382,7 @@ function render() {
     soilHtml = `
       <table class="soils">${head}${body}</table>
       ${soil.groups.length > 6 ? `<p class="muted">+ ${soil.groups.length - 6} more soils</p>` : ""}
-      ${domNote}${zoneNote}${ripHtml}${cbHtml}
+      ${domNote}${shown.some((g) => g.restr && g.restr.length) ? `<p class="muted small"><b>Restrictive layers</b> come from the soil survey. They are a planning clue, not proof that every part of the mapped area has that layer at that depth. Check in the field to confirm the actual depth the roots can reach.</p>` : ""}${zoneNote}${ripHtml}${cbHtml}
       ${crop ? `<p class="muted small">Root zone: the crop's managed root depth for irrigation from the crop table (${fmt(cropRd / 12, 1)} ft for ${esc(crop.crop)}), stopped by a hardpan or compacted layer unless the field was ripped. MAD (in): the water the crop can use before you irrigate, in inches (${Math.round(mad * 100)}% of the water held).</p>` : ""}
       ${S.layers.size ? `<p><button class="ghost dl" id="dlBtn">Download soil data for this field (CSV)</button></p>` : ""}
       <p class="muted small">Ksat is the soil survey’s estimate for the surface layer: a rough guide to how fast water enters. Actual intake on your farm can be quite different (tillage, compaction, crusting, water quality).</p>`;
