@@ -136,11 +136,20 @@ function groupWater(g, cropRd, ripped) {
   for (const x of g.units) {
     const lim = x.restr.find((r) => r.roots && !(ripped && r.rip));
     const d = lim ? Math.min(cropRd, lim.top_in) : cropRd;
-    taw += awsTo(x.u.aws_in, d) * x.pct; rz += d * x.pct;
+    taw += waterTo(x.u, d) * x.pct; rz += d * x.pct;
   }
   return { rz: rz / g.pct, taw: taw / g.pct, stop: g.restr.find((r) => r.roots && !(ripped && r.rip)) || null };
 }
-// Available water (in) held from the surface down to `depth` inches, from the 12-in steps.
+// Available water (in) held from the surface down to `depth` inches: from the soil layers (exact, as shown under
+// "Soil layers"), or from the 12-in steps if a map unit has no layer data.
+function waterTo(u, depth) {
+  const L = ((S.layers && S.layers.get(String(u.mukey))) || {}).layers;
+  if (!L || !L.length) return awsTo(u.aws_in, depth);
+  let w = 0;
+  for (const l of L) if (l.top_in != null && l.bot_in != null && l.aw_in_ft != null)
+    w += (l.aw_in_ft / 12) * Math.max(0, Math.min(l.bot_in, depth) - l.top_in);
+  return w;
+}
 function awsTo(aws, depth) {
   const st = [0, ...S.soils.steps], v = [0, ...aws];
   if (depth >= st[st.length - 1]) return v[v.length - 1];
