@@ -357,12 +357,12 @@ function render() {
       const r = soilRows[i];
       const cells = crop ? `<td>${fmt(r.rz / 12, 1)} ft</td><td>${inch(r.taw, 1)}</td><td>${inch(r.taw * mad, 1)}</td>` : `<td>${inch(g.aws60, 1)}</td>`;
       const cb = checkbookTexture(g.texture);
-      return `<tr class="${i === 0 ? "dom" : ""}"><td>${esc(g.series)}${i === 0 && soil.dominant ? " ★" : ""} <span class="muted">(${g.musyms.map(esc).join(", ")})</span></td><td>${Math.round(g.pct)}%</td>${cells}</tr>
-        <tr class="note"><td colspan="${ncol}">${esc((g.texture || "").toLowerCase())}${cb ? ` (checkbook: ${esc(cb.texture.toLowerCase())})` : ""} · ${layerText(g)} · available water to 5 ft ${inch(g.aws60, 1)} · Ksat ${fmt(g.ksat)} in/hr${hasLayers(g) ? ` · <a href="#" class="lyr" data-s="${esc(g.series)}">Soil layers ${S.openLayers.has(g.series) ? "▾" : "▸"}</a>` : ""}</td></tr>
+      return `<tr class="${i === 0 ? "dom" : ""}"><td>${esc(g.series)} <span class="muted">(${g.musyms.map(esc).join(", ")})</span></td><td>${Math.round(g.pct)}%</td>${cells}</tr>
+        <tr class="note"><td colspan="${ncol}">${i === 0 && soil.dominant ? `<b class="mainsoil">Main soil:</b> ` : ""}${esc((g.texture || "").toLowerCase())}${cb ? ` (checkbook: ${esc(cb.texture.toLowerCase())})` : ""} · ${layerText(g)} · available water to 5 ft ${inch(g.aws60, 1)} · Ksat ${fmt(g.ksat)} in/hr${hasLayers(g) ? ` · <a href="#" class="lyr" data-s="${esc(g.series)}">Soil layers ${S.openLayers.has(g.series) ? "▾" : "▸"}</a>` : ""}</td></tr>
         ${hasLayers(g) && S.openLayers.has(g.series) ? `<tr class="layers"><td colspan="${ncol}">${layersHtml(g)}</td></tr>` : ""}`;
     }).join("");
     const domNote = soil.dominant
-      ? `<p class="muted small">★ Main soil: it covers ${DOMINANT_PCT}% or more of the field.</p>`
+      ? ""
       : `<p class="warn">Mixed soils: no soil covers half of the field. The largest soil is ${esc(dom.series)} (${Math.round(dom.pct)}%).</p>`;
     let zoneNote = "";
     if (crop && soilRows.length > 1 && soilRows[0].taw > 0) {
@@ -423,7 +423,7 @@ function about() {
     <p><b>Soils:</b> USDA-NRCS SSURGO via Soil Data Access. Each field lists the map units it overlaps. Available water, texture, surface Ksat and restrictive layers come from each map unit's main soil. Water below the deepest surveyed horizon (usually 5 ft) is not counted.</p>
     <p><b>Water held in the root zone</b> = the soil survey's available water from the surface down to the root zone depth. The root zone is the crop's managed root depth for irrigation from the crop table (the same values as the Checkbook workbooks), stopped by a hardpan, compacted layer or bedrock unless you mark the field as ripped. Young orchards and annual crops early in the season have shallower roots.</p>
     <p><b>Restrictive layers</b> (USDA: a nearly continuous layer that impedes water and air or restricts roots) are shown with the name farmers use and the USDA kind: hardpan (duripan and other cemented pans), compacted layer (densic material), claypan or layered soil (abrupt textural change, strongly contrasting stratification). Roots stop at hardpan, compacted layer or bedrock unless you mark the field as ripped; claypan and layered soil slow water but do not limit roots here.</p>
-    <p><b>Several soils in a field:</b> each soil is listed with its own root zone, water held and MAD amount. Map units of the same soil series are combined when their root-limiting layers are within 12 in. The soil covering 50% or more of the field is the main soil (★). A note appears when a soil covering 10% or more of the field holds less than 75% of the main soil's water.</p>
+    <p><b>Several soils in a field:</b> each soil is listed with its own root zone, water held and MAD amount. Map units of the same soil series are combined when their root-limiting layers are within 12 in. The soil covering 50% or more of the field is the main soil, labeled "Main soil" in its detail line. A note appears when a soil covering 10% or more of the field holds less than 75% of the main soil's water.</p>
     <p><b>Checkbook texture:</b> the soil survey texture without modifiers (fine, coarse, gravelly …), from the checkbook's soil table. Inches of water per foot differ a little between sources: they depend on sand, silt, clay, organic matter and soil structure.</p>
     <p><b>Ksat</b> is the soil survey’s saturated hydraulic conductivity of the surface layer, a rough guide to how fast water enters; tillage, compaction, crusting and water quality change the real rate. It is shown for information only.</p>
     <p>Crop table and soil table: github.com/shawnCIT/crop-data. Rules: soil_textures.xlsx, sheet “Rules and assumptions”, in the same repository.</p>

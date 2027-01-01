@@ -117,3 +117,7 @@ button.dl { font-size: 13px; }
 table.soils > tbody > tr.layers > td { text-align: left; }
 table.lyr td.dash { text-align: center; }
 .lyrnote { font-size: 12px; background: #fff7e0; border-left: 3px solid #d9a400; padding: 5px 8px; margin: 6px 0 2px; }
+
+/* Main soil label in the first soil's detail line; detail lines read left to right */
+table.soils tr.note td { text-align: left; }
+b.mainsoil { color: var(--ink); font-weight: 700; }
