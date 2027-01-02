@@ -123,6 +123,7 @@ table.soils tr.note td { text-align: left; }
 b.mainsoil { color: var(--ink); font-weight: 700; }
 
 /* MAD box (the farmer's own MAD, kept in this browser) */
-.madbox { white-space: nowrap; }
+.madbox { white-space: nowrap; line-height: 2; }
 .madbox input { width: 3.6em; font: inherit; font-size: 14px; padding: 1px 4px; margin: 0 2px; border: 1px solid #b9c4be; border-radius: 4px; text-align: right; }
 @media (max-width: 760px) { .madbox input { font-size: 16px; } }
+.nowrap { white-space: nowrap; }

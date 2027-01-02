@@ -339,7 +339,9 @@ function render() {
   const cropName = pr.crop || p.kc_crop || "";
   const crop = S.kcByName.get(cropName) || null;
   const soil = soilSummary(f);
-  const cropRd = crop ? Number(crop.root_max_in) : null;             // managed root depth for irrigation, as in the checkbook
+  const rdCrop = crop ? Number(crop.root_max_in) : null;             // crop table managed root depth for irrigation (in), as in the checkbook
+  const rdMine = crop && pr.rd != null ? Number(pr.rd) : null;        // the farmer's own root depth (in), typed on the map
+  const cropRd = crop ? (rdMine ?? rdCrop) : null;
   const madCrop = crop ? (crop.mad ?? crop.p) : null;                 // crop table MAD (fraction)
   const madMine = pr.mad != null ? pr.mad / 100 : null;               // the farmer's own MAD, typed on the map
   const mad = crop ? (madMine ?? madCrop) : null;
@@ -385,7 +387,7 @@ function render() {
       <table class="soils">${head}${body}</table>
       ${soil.groups.length > 6 ? `<p class="muted">+ ${soil.groups.length - 6} more soils</p>` : ""}
       ${domNote}${shown.some((g) => g.restr && g.restr.length) ? `<p class="muted small"><b>Restrictive layers</b> come from the soil survey. They are a planning clue, not proof that every part of the mapped area has that layer at that depth. Check in the field to confirm the actual depth the roots can reach.</p>` : ""}${zoneNote}${ripHtml}${cbHtml}
-      ${crop ? `<p class="muted small">Root zone: the crop's managed root depth for irrigation from the crop table (${fmt(cropRd / 12, 1)} ft for ${esc(crop.crop)}), stopped by a hardpan or compacted layer unless the field was ripped. MAD (in): the water the crop can use before you irrigate, in inches (${Math.round(mad * 100)}% of the water held).</p>` : ""}
+      ${crop ? `<p class="muted small">Root zone: ${rdMine != null ? `your managed root depth for irrigation (${fmt(cropRd / 12, 1)} ft)` : `the crop's managed root depth for irrigation from the crop table (${fmt(cropRd / 12, 1)} ft for ${esc(crop.crop)})`}, stopped by a hardpan or compacted layer unless the field was ripped. MAD (in): the water the crop can use before you irrigate, in inches (${Math.round(mad * 100)}% of the water held).</p>` : ""}
       ${S.layers.size ? `<p><button class="ghost dl" id="dlBtn">Download soil data for this field (CSV)</button></p>` : ""}
       <p class="muted small">Ksat is the soil survey’s estimate for the surface layer: a rough guide to how fast water enters. Actual intake on your farm can be quite different (tillage, compaction, crusting, water quality).</p>`;
   }
@@ -404,7 +406,7 @@ function render() {
       <label class="row">Crop (sets the root depth)
         <select id="cropSel"><option value="" ${!crop ? "selected" : ""}>— choose a crop —</option>${opts}</select></label>
       ${!p.kc_crop && !pr.crop ? `<p class="warn">This DWR crop has no row in the crop table. Choose the closest crop to see the water held in its root zone.</p>` : ""}
-      ${crop ? `<p class="muted small">Managed root depth for irrigation ${fmt(cropRd / 12, 1)} ft · <label class="madbox">${madMine != null ? "<b>your MAD</b>" : "MAD"} <input id="madIn" type="number" inputmode="numeric" min="10" max="90" step="5" value="${Math.round(mad * 100)}">%</label>${madMine != null ? ` (crop table ${Math.round(madCrop * 100)}%) · <a href="#" id="madReset">Reset</a>` : ""}${p.kc_crops ? ` · double-cropped: ${esc(p.kc_crops.join(", then "))}` : ""}</p>` : ""}
+      ${crop ? `<p class="muted small"><label class="madbox">${rdMine != null ? "<b>Your managed root depth for irrigation</b>" : "Managed root depth for irrigation"} <input id="rdIn" type="number" inputmode="decimal" min="0.5" max="10" step="0.5" value="${fmt(cropRd / 12, 1)}"> ft</label>${rdMine != null ? ` <span class="nowrap">(crop table ${fmt(rdCrop / 12, 1)} ft · <a href="#" id="rdReset">Reset</a>)</span>` : ""}<br><label class="madbox">${madMine != null ? "<b>your MAD</b>" : "MAD"} <input id="madIn" type="number" inputmode="numeric" min="10" max="90" step="5" value="${Math.round(mad * 100)}">%</label>${madMine != null ? ` <span class="nowrap">(crop table ${Math.round(madCrop * 100)}% · <a href="#" id="madReset">Reset</a>)</span>` : ""}${p.kc_crops ? ` · double-cropped: ${esc(p.kc_crops.join(", then "))}` : ""}</p>` : ""}
     </section>
     <section><h3>Soils in this field</h3>${soilHtml}</section>`;
 
@@ -418,6 +420,12 @@ function render() {
     if (!isFinite(v) || !e.target.value) { render(); return; }
     v = Math.max(10, Math.min(90, v));
     setPref(S.sel, "mad", v === Math.round(madCrop * 100) ? "" : v); render(); };
+  if ($("rdIn")) $("rdIn").onchange = (e) => {
+    let v = Number(e.target.value);
+    if (!isFinite(v) || !e.target.value) { render(); return; }
+    v = Math.round(Math.max(0.5, Math.min(10, v)) * 12);             // stored in inches
+    setPref(S.sel, "rd", Math.abs(v - rdCrop) < 0.6 ? "" : v); render(); };
+  if ($("rdReset")) $("rdReset").onclick = (e) => { e.preventDefault(); setPref(S.sel, "rd", ""); render(); };
   if ($("madReset")) $("madReset").onclick = (e) => { e.preventDefault(); setPref(S.sel, "mad", ""); render(); };
   if ($("ripped")) $("ripped").onchange = (e) => { setPref(S.sel, "ripped", e.target.checked ? 1 : ""); render(); };
 }
@@ -430,6 +438,7 @@ function about() {
     <p><b>Fields and crops:</b> DWR Statewide Crop Mapping ${esc(m.crop_year || "")} (Land IQ), clipped to the McMullin Area GSA boundary (DWR). Crops can change from year to year, so check the crop and change it if needed.</p>
     <p><b>Soils:</b> USDA-NRCS SSURGO via Soil Data Access. Each field lists the map units it overlaps. Available water, texture, surface Ksat and restrictive layers come from each map unit's main soil. Water below the deepest surveyed horizon (usually 5 ft) is not counted.</p>
     <p><b>Water held in the root zone</b> = the soil survey's available water from the surface down to the root zone depth. The root zone is the crop's managed root depth for irrigation from the crop table (the same values as the Checkbook workbooks), stopped by a hardpan, compacted layer or bedrock unless you mark the field as ripped. Young orchards and annual crops early in the season have shallower roots.</p>
+    <p><b>Managed root depth for irrigation:</b> starts at the crop table's value, the same as the checkbook. If you use a different root depth in your checkbook, or found a different depth in the field, type it in the box (0.5 to 10 ft); hardpans and compacted layers still stop the roots unless the field was ripped. The map keeps it for that field in this browser only; Reset goes back to the crop table.</p>
     <p><b>MAD:</b> starts at the crop table's value, the same as the checkbook. If you changed MAD in your checkbook, type the same number in the MAD box; the map keeps it for that field in this browser only. Reset goes back to the crop table.</p>
     <p><b>Restrictive layers</b> (USDA: a nearly continuous layer that impedes water and air or restricts roots) are shown with the name farmers use and the USDA kind: hardpan (duripan and other cemented pans), compacted layer (densic material), claypan or layered soil (abrupt textural change, strongly contrasting stratification). Roots stop at hardpan, compacted layer or bedrock unless you mark the field as ripped; claypan and layered soil slow water but do not limit roots here.</p>
     <p><b>Several soils in a field:</b> each soil is listed with its own root zone, water held and MAD amount. Map units of the same soil series are combined when their root-limiting layers are within 12 in. The soil covering 50% or more of the field is the main soil, labeled "Main soil" in its detail line. A note appears when a soil covering 10% or more of the field holds less than 75% of the main soil's water.</p>
